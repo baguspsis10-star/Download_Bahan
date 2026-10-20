@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Safelink Download - MANAGER ABAL-ABAL</title>
 
+    <!-- 1. SCRIPT POPUNDER ADSTERRA (Tempel kode script Popunder milikmu di bawah ini) -->
+    <!-- Contoh: <script type='text/javascript' src='//pl12345678.effectivecpmnetwork.com/xx/xx/xx/xxxxxxxx.js'></script> -->
+
     <!-- GOOGLE ANALYTICS (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SCBLG7PZE"></script>
     <script>
@@ -16,7 +19,7 @@
     </script>
 
     <style>
-        /* --- PREMIUM RESET & VARIABLE COLORS --- */
+        /* --- PREMIUM RESET & FULLSCREEN LAYOUT --- */
         * {
             margin: 0;
             padding: 0;
@@ -24,34 +27,31 @@
             font-family: 'SF Pro Display', -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
         }
         body {
-            background: radial-gradient(circle at top, #1a1c23 0%, #0d0e12 100%);
+            background: #0d0e12;
+            background-image: radial-gradient(circle at top, #1a1c23 0%, #0d0e12 100%);
+            background-attachment: fixed;
             color: #e2e8f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             min-height: 100vh;
-            padding: 40px 20px;
+            padding: 20px 15px;
             letter-spacing: -0.01em;
         }
         
-        /* --- ELEGANT CONTAINER --- */
+        /* --- FULLSCREEN CONTAINER --- */
         .container {
-            background: rgba(26, 29, 38, 0.75);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            max-width: 550px;
             width: 100%;
-            border-radius: 24px;
-            padding: 35px 30px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 
-                        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 0;
+            background: transparent;
+            box-shadow: none;
+            border: none;
+            backdrop-filter: none;
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.04);
         }
         
         /* --- TYPOGRAPHY & HEADER --- */
         .logo {
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 800;
             background: linear-gradient(135deg, #ffe082 0%, #d4af37 50%, #aa7c11 100%);
             -webkit-background-clip: text;
@@ -62,7 +62,7 @@
             filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.15));
         }
         .subtitle {
-            font-size: 13px;
+            font-size: 14px;
             color: #8a94a6;
             margin-bottom: 25px;
             font-weight: 400;
@@ -76,9 +76,10 @@
             margin-bottom: 25px;
             text-align: left;
             overflow: hidden;
+            width: 100%;
         }
         .guide-header {
-            padding: 12px 16px;
+            padding: 14px 18px;
             background: rgba(212, 175, 55, 0.06);
             font-size: 14px;
             font-weight: 700;
@@ -90,14 +91,14 @@
             user-select: none;
         }
         .guide-content {
-            padding: 16px;
+            padding: 18px;
             display: block;
         }
         .guide-step {
             display: flex;
             gap: 12px;
             margin-bottom: 12px;
-            font-size: 13px;
+            font-size: 13.5px;
             line-height: 1.5;
             color: #cbd5e1;
         }
@@ -108,8 +109,8 @@
             background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
             color: #0d0e12;
             font-weight: 700;
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -126,21 +127,20 @@
         }
         .search-input {
             width: 100%;
-            padding: 14px 20px;
-            background-color: rgba(13, 14, 18, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px 20px;
+            background-color: rgba(26, 29, 38, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 14px;
             color: #fff;
-            font-size: 14px;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 15px;
+            transition: all 0.3s ease;
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
         }
         .search-input:focus {
             outline: none;
             border-color: #d4af37;
-            background-color: rgba(13, 14, 18, 0.9);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15), 
-                        inset 0 2px 4px rgba(0,0,0,0.2);
+            background-color: rgba(13, 14, 18, 0.95);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
         }
         .no-results {
             display: none;
@@ -149,26 +149,27 @@
             margin: 25px 0;
             font-weight: 500;
             background: rgba(255, 107, 107, 0.1);
-            padding: 12px;
-            border-radius: 10px;
+            padding: 14px;
+            border-radius: 12px;
             border: 1px solid rgba(255, 107, 107, 0.2);
         }
 
         /* --- MODERN DOWNLOAD CARDS --- */
         .download-box {
-            background: linear-gradient(145deg, #222633 0%, #171924 100%);
+            background: linear-gradient(145deg, #1e212b 0%, #14161f 100%);
             border-radius: 18px;
             margin-bottom: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             text-align: left;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.3s ease;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
         .download-box:hover {
-            transform: translateY(-4px);
-            border-color: rgba(212, 175, 55, 0.25);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
         }
         .thumbnail-img {
             width: 100%;
@@ -178,16 +179,17 @@
             object-fit: cover;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             display: block;
-            transition: transform 0.6s ease;
+            cursor: pointer;
+            transition: transform 0.4s ease;
         }
-        .download-box:hover .thumbnail-img {
-            transform: scale(1.02);
+        .thumbnail-img:hover {
+            transform: scale(1.015);
         }
         .box-content {
             padding: 22px;
         }
         .file-title {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             color: #ffffff;
             margin-bottom: 10px;
@@ -196,12 +198,12 @@
         .file-info {
             font-size: 13px;
             color: #a0aec0;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             line-height: 1.6;
-            background: rgba(0, 0, 0, 0.15);
-            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 12px 16px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
         }
         .file-info strong {
             color: #d4af37;
@@ -218,16 +220,16 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            padding: 14px;
+            padding: 15px;
             border-radius: 12px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 14px;
+            font-size: 14.5px;
             letter-spacing: 0.3px;
             text-align: center;
             border: none;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.3s ease;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
         .btn-start {
@@ -238,7 +240,6 @@
         .btn-start:hover {
             background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
         }
         .btn-waiting {
             background: #2a1b1b;
@@ -259,7 +260,7 @@
 
         /* --- MINIMALIST AD SLOTS --- */
         .ad-slot {
-            background-color: rgba(13, 14, 18, 0.4);
+            background-color: rgba(26, 29, 38, 0.4);
             width: 100%;
             min-height: 95px;
             margin: 20px 0;
@@ -267,20 +268,19 @@
             justify-content: center;
             align-items: center;
             border-radius: 14px;
-            border: 1px dashed rgba(255, 255, 255, 0.08);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
             overflow: hidden;
         }
 
-        /* --- SYSTEM REFINEMENTS --- */
         @keyframes pulse {
             0% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
             50% { transform: scale(1.015); box-shadow: 0 0 30px rgba(212, 175, 55, 0.5); }
             100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
         }
         .note {
-            font-size: 11px;
+            font-size: 12px;
             color: #626b7a;
-            margin-top: 25px;
+            margin-top: 30px;
             line-height: 1.6;
             text-align: center;
             padding: 0 10px;
@@ -323,8 +323,9 @@
         </div>
     </div>
 
+    <!-- SEARCH BOX DENGAN PEMICU IKLAN -->
     <div class="search-box">
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari nama game, patch atau bahan..." onkeyup="filterLinks()">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari nama game, patch atau bahan..." onkeyup="filterLinks()" onclick="bukaIklanSearch()">
     </div>
 
     <div class="ad-slot">
@@ -335,7 +336,7 @@
 
     <!-- ITEM 1 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/iBTUmubVLC8/maxresdefault.jpg" alt="Thumbnail Stadium Pack Indonesia" class="thumbnail-img" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Stadium+Pack+Indonesia'">
+        <img src="https://img.youtube.com/vi/iBTUmubVLC8/maxresdefault.jpg" alt="Thumbnail Stadium Pack Indonesia" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Stadium+Pack+Indonesia'">
         <div class="box-content">
             <div class="file-title">1. Stadium Pack Indonesia</div>
             <div class="file-info">
@@ -356,7 +357,7 @@
 
     <!-- ITEM 2 -->
     <div class="download-box">
-        <img src="https://cdn.phototourl.com/free/2026-08-07-ae6cc660-7696-42c7-856b-6fe9daedc73e.jpg" alt="Thumbnail eFootball Mod / Patch" class="thumbnail-img" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=eFootball+Mod+Patch'">
+        <img src="https://cdn.phototourl.com/free/2026-08-07-ae6cc660-7696-42c7-856b-6fe9daedc73e.jpg" alt="Thumbnail eFootball Mod / Patch" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=eFootball+Mod+Patch'">
         <div class="box-content">
             <div class="file-title">2. eFootball Mod & Data OBB Terbaru</div>
             <div class="file-info">
@@ -380,7 +381,7 @@
 
     <!-- ITEM 3 -->
     <div class="download-box">
-        <img src="https://cdn.phototourl.com/free/2026-07-08-30c25470-2486-473d-8fe6-ae7c86568825.jpg" alt="Thumbnail Cara Pasang Card Pemain" class="thumbnail-img" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Card+Pemain+FMM26'">
+        <img src="https://cdn.phototourl.com/free/2026-07-08-30c25470-2486-473d-8fe6-ae7c86568825.jpg" alt="Thumbnail Cara Pasang Card Pemain" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Card+Pemain+FMM26'">
         <div class="box-content">
             <div class="file-title">3. Cara Pasang Card Pemain di Football Manager 26 Mobile</div>
             <div class="file-info">
@@ -401,7 +402,7 @@
 
     <!-- ITEM 4 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/MOpL6vPdcus/maxresdefault.jpg" alt="Thumbnail Skin World Cup" class="thumbnail-img" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Skin+World+Cup+2026+Pack'">
+        <img src="https://img.youtube.com/vi/MOpL6vPdcus/maxresdefault.jpg" alt="Thumbnail Skin World Cup" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Skin+World+Cup+2026+Pack'">
         <div class="box-content">
             <div class="file-title">4. Patch Skin World Cup 2026</div>
             <div class="file-info">
@@ -422,7 +423,7 @@
 
     <!-- ITEM 5 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/s71q-dMRMYc/maxresdefault.jpg" alt="Thumbnail Stadium FMM2026" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/s71q-dMRMYc/maxresdefault.jpg" alt="Thumbnail Stadium FMM2026" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">5. Patch Stadium FMM2026</div>
             <div class="file-info">
@@ -443,7 +444,7 @@
 
     <!-- ITEM 6 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/vZIfTqRBLso/maxresdefault.jpg" alt="Thumbnail eFootball Cloning" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/vZIfTqRBLso/maxresdefault.jpg" alt="Thumbnail eFootball Cloning" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">6. Cloning eFootball Terbaru (Juni 2026)</div>
             <div class="file-info">
@@ -470,7 +471,7 @@
 
     <!-- ITEM 7 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/N3bx3iMvKNA/maxresdefault.jpg" alt="Thumbnail FM21 Touch" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/N3bx3iMvKNA/maxresdefault.jpg" alt="Thumbnail FM21 Touch" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">7. Football Manager 2021 Touch Android</div>
             <div class="file-info">
@@ -494,7 +495,7 @@
 
     <!-- ITEM 8 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/WzI03ZxtrTk/hqdefault.jpg" alt="Thumbnail eFootball Anti Lag" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/WzI03ZxtrTk/hqdefault.jpg" alt="Thumbnail eFootball Anti Lag" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">8. eFootball 2026 Config Anti Lag</div>
             <div class="file-info">
@@ -515,7 +516,7 @@
 
     <!-- ITEM 9 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/ZqgnSntTUEk/maxresdefault.jpg" alt="Thumbnail Face Pemain Manual" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/ZqgnSntTUEk/maxresdefault.jpg" alt="Thumbnail Face Pemain Manual" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">9. Cara Pasang Face Pemain Secara Manual</div>
             <div class="file-info">
@@ -536,7 +537,7 @@
 
     <!-- ITEM 10 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/ZfBF3-xXTvc/maxresdefault.jpg" alt="Thumbnail Background FMM26" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/ZfBF3-xXTvc/maxresdefault.jpg" alt="Thumbnail Background FMM26" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">10. Cara Ganti Background FM 26 Mobile</div>
             <div class="file-info">
@@ -557,7 +558,7 @@
 
     <!-- ITEM 11 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/wF6TBPqeG74/maxresdefault.jpg" alt="Thumbnail Background Card FMM26" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/wF6TBPqeG74/maxresdefault.jpg" alt="Thumbnail Background Card FMM26" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">11. Cara Ganti Background Card FMM26</div>
             <div class="file-info">
@@ -578,7 +579,7 @@
 
     <!-- ITEM 12 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/C1c7f5J86Ns/maxresdefault.jpg" alt="Thumbnail Facepack No Selfie" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/C1c7f5J86Ns/maxresdefault.jpg" alt="Thumbnail Facepack No Selfie" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">12. Cara Ganti Face Pack Manager 26 Mobile Tanpa Selfie</div>
             <div class="file-info">
@@ -599,7 +600,7 @@
 
     <!-- ITEM 13 -->
     <div class="download-box">
-        <img src="https://img.youtube.com/vi/EWyjmpG-biY/maxresdefault.jpg" alt="Thumbnail Pasang Face Pack FMM26" class="thumbnail-img">
+        <img src="https://img.youtube.com/vi/EWyjmpG-biY/maxresdefault.jpg" alt="Thumbnail Pasang Face Pack FMM26" class="thumbnail-img" onclick="bukaIklanDirect()">
         <div class="box-content">
             <div class="file-title">13. Cara Pasang Face Pack FMM26 (.fmf)</div>
             <div class="file-info">
@@ -624,13 +625,27 @@
 </div>
 
 <script>
+    function bukaIklanDirect() {
+        window.open('https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5', '_blank');
+    }
+
+    let iklanSearchTerbuka = false;
+    function bukaIklanSearch() {
+        if (!iklanSearchTerbuka) {
+            bukaIklanDirect();
+            iklanSearchTerbuka = true;
+        }
+    }
+
     function toggleGuide() {
         const content = document.getElementById('guideContent');
         const icon = document.getElementById('guideIcon');
+        
         if (content.style.display === 'none') {
             content.style.display = 'block';
             icon.innerHTML = '▼';
         } else {
+            bukaIklanDirect();
             content.style.display = 'none';
             icon.innerHTML = '▲';
         }
@@ -722,6 +737,7 @@
     });
 </script>
 
+<!-- SCRIPT ADSTERRA SOCIAL BAR (OTOMATIS MELAYANG DI HP & PC) -->
 <script src="https://pl30212425.effectivecpmnetwork.com/55/9e/07/559e07a11ded21f9cbf1db19e0b84632.js"></script>
 
 </body>
