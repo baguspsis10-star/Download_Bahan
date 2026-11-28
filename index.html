@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Safelink Download - MANAGER ABAL-ABAL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mod Hub - MANAGER ABAL-ABAL (@bagiustuta)</title>
 
     <!-- 1. SCRIPT POPUNDER ADSTERRA (Tempel kode script Popunder milikmu di bawah ini) -->
     <!-- Contoh: <script type='text/javascript' src='//pl12345678.effectivecpmnetwork.com/xx/xx/xx/xxxxxxxx.js'></script> -->
@@ -14,731 +14,2018 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-0SCBLG7PZE');
     </script>
 
+    <!-- GOOGLE FONTS: PLUS JAKARTA SANS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        /* --- PREMIUM RESET & FULLSCREEN LAYOUT --- */
+        :root {
+            --bg-main: #090d16;
+            --bg-surface: #111827;
+            --bg-card: #161f32;
+            --bg-card-hover: #1c2740;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(16, 185, 129, 0.45);
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.12);
+            --yt-red: #ef4444;
+            --yt-red-hover: #dc2626;
+            --yt-soft: rgba(239, 68, 68, 0.12);
+            --saweria-gold: #fbbf24;
+            --saweria-bg: rgba(245, 158, 11, 0.12);
+            --saweria-bg-hover: rgba(245, 158, 11, 0.2);
+            --saweria-border: rgba(245, 158, 11, 0.32);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --warning: #f59e0b;
+            --warning-soft: rgba(245, 158, 11, 0.12);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'SF Pro Display', -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
-        }
-        body {
-            background: #0d0e12;
-            background-image: radial-gradient(circle at top, #1a1c23 0%, #0d0e12 100%);
-            background-attachment: fixed;
-            color: #e2e8f0;
-            min-height: 100vh;
-            padding: 20px 15px;
-            letter-spacing: -0.01em;
-        }
-        
-        /* --- FULLSCREEN CONTAINER --- */
-        .container {
-            width: 100%;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 10px 0;
-            background: transparent;
-            box-shadow: none;
-            border: none;
-            backdrop-filter: none;
-            text-align: center;
-        }
-        
-        /* --- TYPOGRAPHY & HEADER --- */
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #ffe082 0%, #d4af37 50%, #aa7c11 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.15));
-        }
-        .subtitle {
-            font-size: 14px;
-            color: #8a94a6;
-            margin-bottom: 25px;
-            font-weight: 400;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* --- PREMIUM GUIDEBOX (TATA CARA) --- */
-        .guide-box {
-            background: rgba(212, 175, 55, 0.04);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 14px;
-            margin-bottom: 25px;
-            text-align: left;
-            overflow: hidden;
-            width: 100%;
+        html {
+            scroll-behavior: smooth;
         }
-        .guide-header {
-            padding: 14px 18px;
-            background: rgba(212, 175, 55, 0.06);
-            font-size: 14px;
-            font-weight: 700;
-            color: #d4af37;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-        }
-        .guide-content {
-            padding: 18px;
-            display: block;
-        }
-        .guide-step {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
-            font-size: 13.5px;
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
             line-height: 1.5;
-            color: #cbd5e1;
         }
-        .guide-step:last-child {
-            margin-bottom: 0;
+
+        /* --- STICKY TOP NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid transparent;
+            padding: 11px 16px;
+            transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
         }
-        .step-number {
-            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
-            color: #0d0e12;
+
+        .navbar.is-scrolled {
+            background: rgba(9, 13, 22, 0.94);
+            border-bottom-color: var(--border-subtle);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 38px;
+        }
+
+        /* --- BRAND POJOK KIRI ATAS (MUNCUL SAAT SCROLL) --- */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            opacity: 0;
+            transform: translate(-14px, 12px) scale(0.9);
+            pointer-events: none;
+            transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .navbar.is-scrolled .brand {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+            pointer-events: auto;
+        }
+
+        .brand-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            background: var(--bg-card);
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+        }
+
+        .brand-text h1 {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .brand-text span::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .btn-guide-trigger {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            margin-left: auto;
+        }
+
+        .btn-guide-trigger:hover, .btn-guide-trigger:active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        /* --- MAIN WRAPPER --- */
+        .main-wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 8px 16px 50px;
+        }
+
+        /* --- OFFICIAL CHANNEL SOURCE BANNER (HERO) --- */
+        .channel-card {
+            background: linear-gradient(135deg, #161f32 0%, #101726 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            transform-origin: top left;
+            transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, opacity;
+        }
+
+        .channel-card.is-docked {
+            opacity: 0.15;
+            transform: translate(-10px, -16px) scale(0.92);
+            pointer-events: none;
+        }
+
+        .channel-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .channel-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--accent);
+            background: #0b101b;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+        }
+
+        .channel-meta {
+            min-width: 0;
+        }
+
+        .channel-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
             font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin-bottom: 4px;
+        }
+
+        .channel-name {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.25;
+        }
+
+        .channel-handle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-youtube {
+            background: var(--yt-red);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 10px 15px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.22);
+        }
+
+        .btn-youtube:hover {
+            background: var(--yt-red-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-saweria {
+            background: var(--saweria-bg);
+            color: var(--saweria-gold);
+            border: 1px solid var(--saweria-border);
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 9.5px 15px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-saweria:hover, .btn-saweria:active {
+            background: var(--saweria-bg-hover);
+            border-color: var(--saweria-gold);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 560px) {
+            .hero-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .btn-youtube, .btn-saweria {
+                width: 100%;
+                padding: 10px 10px;
+                font-size: 12px;
+            }
+        }
+
+        /* --- SEARCH & FILTER BAR --- */
+        .controls-section {
+            margin-bottom: 18px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
+        .search-input {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 13px 40px 13px 42px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-secondary);
             width: 22px;
             height: 22px;
             border-radius: 50%;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- HORIZONTAL CATEGORY CHIPS --- */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            flex: 1;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 12.5px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .cat-chip:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+        }
+
+        .cat-chip.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #052e16;
+            font-weight: 700;
+        }
+
+        .item-counter {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* --- AD BANNER CONTAINER --- */
+        .ad-wrapper {
+            width: 100%;
+            margin: 16px 0;
+            background: rgba(17, 24, 39, 0.55);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .ad-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .ad-scroll-inner {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90px;
+            scrollbar-width: none;
+        }
+
+        .ad-scroll-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (max-width: 760px) {
+            .ad-scroll-inner {
+                justify-content: flex-start;
+                border-radius: 8px;
+            }
+        }
+
+        /* --- IN-FEED NATIVE BANNER DI TENGAH GRID --- */
+        .native-ad-slot {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(22, 31, 50, 0.78) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border: 1px dashed rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .native-ad-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .native-ad-body {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90px;
+        }
+
+        /* --- KOTAK BANNER 300x250 SAAT COUNTDOWN --- */
+        .countdown-ad-box {
+            margin-bottom: 10px;
+            background: rgba(9, 13, 22, 0.75);
+            border: 1px dashed rgba(245, 158, 11, 0.35);
+            border-radius: 12px;
+            padding: 8px 6px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeSlideIn 0.25s ease-out;
+        }
+
+        .countdown-ad-tag {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .countdown-ad-frame {
+            width: 300px;
+            max-width: 100%;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #0b101b;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MODERN REPOSITORY GRID --- */
+        .mod-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .mod-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 960px) {
+            .mod-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* --- MOD CARD DESIGN --- */
+        .mod-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .mod-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-active);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        .thumb-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #0b101b;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .mod-card:hover .thumb-box img {
+            transform: scale(1.04);
+        }
+
+        .thumb-top-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .badge-index {
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(6px);
+            color: var(--text-primary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .badge-tag {
+            background: #10b981;
+            color: #022c22;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .badge-tag.popular {
+            background: #f59e0b;
+            color: #1c1917;
+        }
+
+        .badge-host {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            z-index: 2;
+            background: rgba(9, 13, 22, 0.86);
+            backdrop-filter: blur(6px);
+            color: var(--accent);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .card-body {
+            padding: 15px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .card-category {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+        }
+
+        .btn-share-icon {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .btn-share-icon:hover, .btn-share-icon:active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- INFO SINGKAT FILE (FORMAT, UKURAN, PASSWORD) --- */
+        .file-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .spec-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: rgba(9, 13, 22, 0.55);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .spec-pill.no-pass {
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.22);
+            background: rgba(16, 185, 129, 0.07);
+        }
+
+        /* --- TAUTAN LIHAT TUTORIAL --- */
+        .tutorial-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #f87171;
+            background: var(--yt-soft);
+            border: 1px solid rgba(239, 68, 68, 0.22);
+            padding: 7px 11px;
+            border-radius: 9px;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.2s ease;
+            width: fit-content;
+        }
+
+        .tutorial-link:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #fecaca;
+        }
+
+        .card-actions {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* --- ACTION BUTTONS --- */
+        .btn-action {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .btn-unlock {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-unlock:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-waiting {
+            background: var(--warning-soft);
+            color: var(--warning);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            cursor: not-allowed;
+        }
+
+        .btn-ready {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+            animation: readyPulse 1.8s infinite;
+        }
+
+        .btn-ready:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn-downloaded {
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            box-shadow: none;
+            animation: none;
+        }
+
+        .btn-downloaded:hover {
+            background: rgba(16, 185, 129, 0.24);
+            color: #6ee7b7;
+        }
+
+        @keyframes readyPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.015); }
+        }
+
+        /* --- EMPTY STATE --- */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 48px 20px;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 16px;
+            margin: 10px 0 24px;
+        }
+
+        .empty-state-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* --- CLEAN SUPPORT CARD (SAWERIA) --- */
+        .support-card {
+            margin-top: 24px;
+            background: linear-gradient(135deg, rgba(22, 31, 50, 0.9) 0%, rgba(17, 24, 39, 0.95) 100%);
+            border: 1px solid var(--saweria-border);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .support-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .support-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--saweria-bg);
+            border: 1px solid var(--saweria-border);
+            color: var(--saweria-gold);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-size: 11px;
-        }
-        
-        /* --- PREMIUM SEARCH INPUT --- */
-        .search-box {
-            width: 100%;
-            position: relative;
-            margin-bottom: 25px;
-        }
-        .search-input {
-            width: 100%;
-            padding: 16px 20px;
-            background-color: rgba(26, 29, 38, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            color: #fff;
-            font-size: 15px;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-        }
-        .search-input:focus {
-            outline: none;
-            border-color: #d4af37;
-            background-color: rgba(13, 14, 18, 0.95);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
-        }
-        .no-results {
-            display: none;
-            color: #ff6b6b;
-            font-size: 14px;
-            margin: 25px 0;
-            font-weight: 500;
-            background: rgba(255, 107, 107, 0.1);
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 107, 107, 0.2);
         }
 
-        /* --- MODERN DOWNLOAD CARDS --- */
-        .download-box {
-            background: linear-gradient(145deg, #1e212b 0%, #14161f 100%);
-            border-radius: 18px;
-            margin-bottom: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            text-align: left;
-            transition: all 0.3s ease;
-            overflow: hidden;
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .download-box:hover {
-            transform: translateY(-3px);
-            border-color: rgba(212, 175, 55, 0.3);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-        .thumbnail-img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
-            background-color: #0d0e12;
-            object-fit: cover;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            display: block;
-            cursor: pointer;
-            transition: transform 0.4s ease;
-        }
-        .thumbnail-img:hover {
-            transform: scale(1.015);
-        }
-        .box-content {
-            padding: 22px;
-        }
-        .file-title {
-            font-size: 18px;
+        .support-text h3 {
+            font-size: 14.5px;
             font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 10px;
-            line-height: 1.4;
-        }
-        .file-info {
-            font-size: 13px;
-            color: #a0aec0;
-            margin-bottom: 18px;
-            line-height: 1.6;
-            background: rgba(0, 0, 0, 0.25);
-            padding: 12px 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.03);
-        }
-        .file-info strong {
-            color: #d4af37;
+            color: var(--text-primary);
+            margin-bottom: 2px;
         }
 
-        /* --- LUXURY BUTTONS CONTROLS --- */
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .support-text p {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.45;
         }
-        .btn {
-            display: flex;
+
+        .btn-saweria-solid {
+            background: #f59e0b;
+            color: #1c1917;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 11px 18px;
+            border-radius: 11px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
-            padding: 15px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14.5px;
-            letter-spacing: 0.3px;
-            text-align: center;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            gap: 8px;
+            transition: background 0.2s ease, transform 0.2s ease;
+            flex-shrink: 0;
         }
-        .btn-start {
-            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .btn-start:hover {
-            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+
+        .btn-saweria-solid:hover {
+            background: #fbbf24;
             transform: translateY(-1px);
         }
-        .btn-waiting {
-            background: #2a1b1b;
-            color: #ff8080;
-            border: 1px solid rgba(255, 128, 128, 0.2);
-            cursor: not-allowed;
-        }
-        .btn-go {
-            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
-            color: #0d0e12;
-            font-weight: 700;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
-            animation: pulse 2s infinite ease-in-out;
-        }
-        .btn-go:hover {
-            background: linear-gradient(135deg, #ffe082 0%, #d4af37 100%);
+
+        @media (max-width: 560px) {
+            .btn-saweria-solid {
+                width: 100%;
+            }
         }
 
-        /* --- MINIMALIST AD SLOTS --- */
-        .ad-slot {
-            background-color: rgba(26, 29, 38, 0.4);
-            width: 100%;
-            min-height: 95px;
-            margin: 20px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 14px;
-            border: 1px dashed rgba(255, 255, 255, 0.1);
-            overflow: hidden;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
-            50% { transform: scale(1.015); box-shadow: 0 0 30px rgba(212, 175, 55, 0.5); }
-            100% { transform: scale(1); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
-        }
-        .note {
-            font-size: 12px;
-            color: #626b7a;
-            margin-top: 30px;
-            line-height: 1.6;
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-subtle);
             text-align: center;
-            padding: 0 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- FLOATING BACK TO TOP BUTTON --- */
+        .btn-back-top {
+            position: fixed;
+            right: 16px;
+            bottom: 72px;
+            z-index: 45;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(22, 31, 50, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-active);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+        }
+
+        .btn-back-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .btn-back-top:hover {
+            background: var(--accent);
+            color: #052e16;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast-notif {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translate(-50%, 20px);
+            z-index: 70;
+            background: #10b981;
+            color: #022c22;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 10px 18px;
+            border-radius: 99px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .toast-notif.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* --- MODAL GUIDE --- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 460px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            animation: modalIn 0.2s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .btn-close-modal {
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: var(--text-secondary);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 18px 20px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border-active);
+            font-size: 11.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .step-item strong {
+            color: var(--text-primary);
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="logo">⚽ MANAGER ABAL-ABAL ⚽</div>
-    <div class="subtitle">Safelink Download System - Bebas Malware & Aman</div>
-
-    <!-- TATA CARA DOWNLOAD PREMIUM ACCORDION -->
-    <div class="guide-box">
-        <div class="guide-header" onclick="toggleGuide()">
-            <span>📖 Panduan Tata Cara Download File</span>
-            <span id="guideIcon">▼</span>
+    <!-- STICKY TOP HEADER -->
+    <header class="navbar" id="topNavbar">
+        <div class="nav-inner">
+            <a href="https://youtube.com/@bagiustuta?si=I5sjHW1F7cYzJgXd" target="_blank" rel="noopener noreferrer" class="brand" id="navBrand">
+                <img
+                    src="https://unavatar.io/youtube/bagiustuta"
+                    alt="Logo MANAGER ABAL-ABAL"
+                    class="brand-avatar"
+                    onerror="this.src='https://ui-avatars.com/api/?name=Manager+Abal&background=10b981&color=052e16&bold=true'"
+                >
+                <div class="brand-text">
+                    <h1>MANAGER ABAL-ABAL</h1>
+                    <span>@bagiustuta • Mod Hub</span>
+                </div>
+            </a>
+            <button type="button" class="btn-guide-trigger" onclick="openGuideModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Cara Download
+            </button>
         </div>
-        <div class="guide-content" id="guideContent">
-            <div class="guide-step">
-                <div class="step-number">1</div>
-                <div>Cari file yang Anda inginkan di daftar bawah atau gunakan kolom pencarian di bawah ini.</div>
-            </div>
-            <div class="guide-step">
-                <div class="step-number">2</div>
-                <div>Klik tombol <strong>"🔓 Buka Link (Lewati Iklan)"</strong> pada item pilihan Anda.</div>
-            </div>
-            <div class="guide-step">
-                <div class="step-number">3</div>
-                <div>Tab baru iklan akan terbuka, silahkan tekan kembali.</div>
-            </div>
-            <div class="guide-step">
-                <div class="step-number">4</div>
-                <div>Tunggu proses hitung mundur otomatis selama <strong>10 detik</strong> hingga selesai.</div>
-            </div>
-            <div class="guide-step">
-                <div class="step-number">5</div>
-                <div>Klik tombol roket <strong>"🚀 DOWNLOAD SEKARANG"</strong> yang muncul untuk menuju link unduhan utama asli Anda (Google Drive / MediaFire).</div>
-            </div>
-        </div>
-    </div>
+    </header>
 
-    <!-- SEARCH BOX DENGAN PEMICU IKLAN -->
-    <div class="search-box">
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari nama game, patch atau bahan..." onkeyup="filterLinks()" onclick="bukaIklanSearch()">
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <div id="noResultsMessage" class="no-results">❌ File yang Anda cari tidak ditemukan!</div>
-
-    <!-- ITEM 1 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/iBTUmubVLC8/maxresdefault.jpg" alt="Thumbnail Stadium Pack Indonesia" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Stadium+Pack+Indonesia'">
-        <div class="box-content">
-            <div class="file-title">1. Stadium Pack Indonesia</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Stadium Pack Mod<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
+    <main class="main-wrapper">
+        <!-- SUMBER CHANNEL RESMI (HERO CARD) -->
+        <section class="channel-card" id="heroChannelCard">
+            <div class="channel-profile">
+                <img
+                    src="https://unavatar.io/youtube/bagiustuta"
+                    alt="Channel MANAGER ABAL-ABAL"
+                    class="channel-logo"
+                    onerror="this.src='https://ui-avatars.com/api/?name=Manager+Abal&background=10b981&color=052e16&bold=true'"
+                >
+                <div class="channel-meta">
+                    <div class="channel-badge">✓ Sumber Resmi</div>
+                    <div class="channel-name">MANAGER ABAL-ABAL</div>
+                    <div class="channel-handle">youtube.com/@bagiustuta • Mod & Tutorial</div>
+                </div>
             </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1eJ81NqTFl6msyslt4pOT9fR7BXfyJxhi/view?usp=drivesdk', 'Stadium Pack Indonesia')">
-                    🔓 Buka Link (Lewati Iklan)
+            <div class="hero-actions">
+                <a href="https://youtube.com/@bagiustuta?si=I5sjHW1F7cYzJgXd" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    Subscribe
+                </a>
+                <a href="https://saweria.co/Bagiustuta" target="_blank" rel="noopener noreferrer" class="btn-saweria" onclick="trackSaweriaClick('hero_button')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    Dukung Saweria
                 </a>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 2 -->
-    <div class="download-box">
-        <img src="https://cdn.phototourl.com/free/2026-08-07-ae6cc660-7696-42c7-856b-6fe9daedc73e.jpg" alt="Thumbnail eFootball Mod / Patch" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=eFootball+Mod+Patch'">
-        <div class="box-content">
-            <div class="file-title">2. eFootball Mod & Data OBB Terbaru</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Game APK & Data OBB<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive & MediaFire)
+        <!-- SEARCH & FILTER CONTROLS -->
+        <section class="controls-section">
+            <div class="search-wrapper">
+                <span class="search-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari stadium, skin, facepack, atau eFootball..." onkeyup="applyFilters()" onclick="bukaIklanSearch()">
+                <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()">✕</button>
             </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1RbgfFFDKnH1rl8kATYB77VYFufjNo0V3/view?usp=drivesdk', 'eFootball Mod APK')">
-                    🔓 1. Download APK Game
-                </a>
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://www.mediafire.com/file/q78g2ut4m1fixxg/jp.konami.pesam.zip/file', 'eFootball OBB ZIP')">
-                    🔓 2. Download File OBB (ZIP)
-                </a>
+
+            <div class="filter-bar">
+                <div class="category-scroll" id="categoryScroll">
+                    <button type="button" class="cat-chip active" data-cat="all" onclick="selectCategory(this, 'all')">Semua File</button>
+                    <button type="button" class="cat-chip" data-cat="fmm" onclick="selectCategory(this, 'fmm')">FM Mobile 26</button>
+                    <button type="button" class="cat-chip" data-cat="efootball" onclick="selectCategory(this, 'efootball')">eFootball</button>
+                    <button type="button" class="cat-chip" data-cat="stadium-skin" onclick="selectCategory(this, 'stadium-skin')">Stadium & Skin</button>
+                    <button type="button" class="cat-chip" data-cat="face-ui" onclick="selectCategory(this, 'face-ui')">Facepack & UI</button>
+                </div>
+                <div class="item-counter" id="itemCounter">13 File Tersedia</div>
+            </div>
+        </section>
+
+        <!-- TOP AD BANNER -->
+        <div class="ad-wrapper">
+            <span class="ad-label">Advertisement</span>
+            <div class="ad-scroll-inner">
+                <script>
+                    atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                </script>
+                <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script>
             </div>
         </div>
-    </div>
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
+        <!-- EMPTY SEARCH STATE -->
+        <div id="noResultsMessage" class="empty-state">
+            <div class="empty-state-icon">🔎</div>
+            <h3>File tidak ditemukan</h3>
+            <p>Coba gunakan kata kunci lain atau pilih kategori "Semua File".</p>
+        </div>
 
-    <!-- ITEM 3 -->
-    <div class="download-box">
-        <img src="https://cdn.phototourl.com/free/2026-07-08-30c25470-2486-473d-8fe6-ae7c86568825.jpg" alt="Thumbnail Cara Pasang Card Pemain" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Card+Pemain+FMM26'">
-        <div class="box-content">
-            <div class="file-title">3. Cara Pasang Card Pemain di Football Manager 26 Mobile</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> UI Player Card Custom Mod<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/102CaafT5vR9rOvNBM9OkxKVCSczg-En0/view?usp=drivesdk', 'Card Pemain FMM26')">
-                    🔓 Buka Link (Lewati Iklan)
-                </a>
+        <!-- GRID KATALOG DOWNLOAD + NATIVE BANNER DI TENGAH -->
+        <section class="mod-grid" id="modGrid"></section>
+
+        <!-- BOTTOM AD BANNER -->
+        <div class="ad-wrapper">
+            <span class="ad-label">Advertisement</span>
+            <div class="ad-scroll-inner">
+                <script>
+                    atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                </script>
+                <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script>
             </div>
         </div>
-    </div>
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 4 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/MOpL6vPdcus/maxresdefault.jpg" alt="Thumbnail Skin World Cup" class="thumbnail-img" onclick="bukaIklanDirect()" onerror="this.src='https://placehold.co/600x338/2c2c2c/ffffff?text=Skin+World+Cup+2026+Pack'">
-        <div class="box-content">
-            <div class="file-title">4. Patch Skin World Cup 2026</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Mod Grafis FMM<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
+        <!-- KARTU DUKUNGAN SAWERIA & REQUEST MOD -->
+        <section class="support-card">
+            <div class="support-info">
+                <div class="support-icon-box">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                </div>
+                <div class="support-text">
+                    <h3>Dukung Channel & Request Mod</h3>
+                    <p>Bantu MANAGER ABAL-ABAL terus update mod FMM 26 & eFootball. Bisa titip request mod di pesan Saweria!</p>
+                </div>
             </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1RcCDBK_DdCbK6K3f4n8gU9LZgnl7i7qL/view', 'Skin World Cup 2026')">
-                    🔓 Buka Link (Lewati Iklan)
-                </a>
-            </div>
-        </div>
-    </div>
+            <a href="https://saweria.co/Bagiustuta" target="_blank" rel="noopener noreferrer" class="btn-saweria-solid" onclick="trackSaweriaClick('bottom_card')">
+                Traktir via Saweria →
+            </a>
+        </section>
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
+        <!-- FOOTER -->
+        <footer class="footer">
+            Melihat atau membiarkan iklan tayang saat menunggu hitung mundur sangat membantu perkembangan channel YouTube
+            <a href="https://youtube.com/@bagiustuta?si=I5sjHW1F7cYzJgXd" target="_blank" rel="noopener noreferrer">MANAGER ABAL-ABAL (@bagiustuta)</a>.
+            Terima kasih atas dukungannya!
+        </footer>
+    </main>
 
-    <!-- ITEM 5 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/s71q-dMRMYc/maxresdefault.jpg" alt="Thumbnail Stadium FMM2026" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">5. Patch Stadium FMM2026</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Stadium Pack Mod<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/12voVC1eN5FNcKREeilpdk1lIkmUWO57V/view', 'Stadium FMM2026')">
-                    🔓 Buka Link (Lewati Iklan)
-                </a>
-            </div>
-        </div>
-    </div>
+    <!-- TOMBOL MELAYANG KEMBALI KE ATAS (BACK TO TOP) -->
+    <button type="button" class="btn-back-top" id="backToTopBtn" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
+    <!-- TOAST NOTIFIKASI SALIN LINK -->
+    <div class="toast-notif" id="toastNotif">✓ Link mod berhasil disalin!</div>
 
-    <!-- ITEM 6 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/vZIfTqRBLso/maxresdefault.jpg" alt="Thumbnail eFootball Cloning" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">6. Cloning eFootball Terbaru (Juni 2026)</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Tools & Data Clone eFootball<br>
-                <strong>Status File:</strong> Lengkap (Google Drive & MediaFire)
+    <!-- MODAL PANDUAN DOWNLOAD -->
+    <div class="modal-backdrop" id="guideModal" onclick="closeGuideModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2>📖 Panduan Tata Cara Download</h2>
+                <button type="button" class="btn-close-modal" onclick="closeGuideModal()">✕</button>
             </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1lGcgnbtmJkvkyIoO6WqS_Wm_eMFhXaqJ/view', 'Dual Space eFootball')">
-                    🔓 1. Download APK Dual Space
-                </a>
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1sxBKumsv8xtulpWaJOQ8a_eMMde44Anl/view', 'Root Explorer')">
-                    🔓 2. Download Root Explorer
-                </a>
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://www.mediafire.com/file/rqu4iv4wkv90zs0/konami04.06.26.tar/file', 'Data Clone TAR')">
-                    🔓 3. Download File Data Clone (.tar)
-                </a>
+            <div class="modal-body">
+                <div class="step-item">
+                    <div class="step-badge">1</div>
+                    <div>Cari file yang diinginkan lewat <strong>kolom pencarian</strong> atau pilih <strong>filter kategori</strong>.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-badge">2</div>
+                    <div>Klik tombol <strong>"🔓 Buka Link Download"</strong> pada kartu mod pilihan Anda.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-badge">3</div>
+                    <div>Jika tab iklan terbuka, cukup tekan tombol <strong>Kembali (Back)</strong> ke halaman ini.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-badge">4</div>
+                    <div>Tunggu hitung mundur otomatis selama <strong>10 detik</strong> hingga selesai.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-badge">5</div>
+                    <div>Klik tombol hijau <strong>"🚀 Download [Nama File] (Siap)"</strong> untuk langsung menuju Google Drive / MediaFire.</div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
+    <script>
+        // =====================================================================
+        // PENGATURAN KODE IKLAN ADSTERRA (ISI KEY UNIT IKLANMU DI SINI)
+        // =====================================================================
+        const ADSTERRA_DIRECT_LINK = 'https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5';
 
-    <!-- ITEM 7 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/N3bx3iMvKNA/maxresdefault.jpg" alt="Thumbnail FM21 Touch" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">7. Football Manager 2021 Touch Android</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Full Game APK & DATA<br>
-                <strong>Status File:</strong> Terverifikasi (MediaFire)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://www.mediafire.com/file/pdtp61f7yxljp0v/APK_FM-2021-touch-v21.3.0-paid_by_Adsyah.apk/file', 'APK FM21 Touch')">
-                    🔓 1. Download APK FM21 Touch
-                </a>
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://www.mediafire.com/file/5gv1ppnnl5o7hr8/DATA_FM_2021-touch-v21.3.0_by_Adsyah.zip/file', 'DATA OBB FM21 Touch')">
-                    🔓 2. Download DATA OBB
-                </a>
-            </div>
-        </div>
-    </div>
+        // 1. Isi Key Banner 300x250 dari Adsterra (muncul otomatis saat hitung mundur 10 detik)
+        const ADSTERRA_300X250_KEY = '';
 
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
+        // 2. Isi Key Native Banner dari Adsterra (muncul di tengah grid setelah setiap 4 kartu)
+        const ADSTERRA_NATIVE_KEY = '';
 
-    <!-- ITEM 8 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/WzI03ZxtrTk/hqdefault.jpg" alt="Thumbnail eFootball Anti Lag" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">8. eFootball 2026 Config Anti Lag</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Game Performance Config<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1sj6tnoQPMFcsXcSIbjBCxswF5krrRQyr/view?usp=drivesdk', 'Config Anti Lag')">
-                    🔓 Download Config Anti Lag
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 9 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/ZqgnSntTUEk/maxresdefault.jpg" alt="Thumbnail Face Pemain Manual" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">9. Cara Pasang Face Pemain Secara Manual</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Player Facepack Manual Custom<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1deqWRLWLE-cDvZiKTAfKIwzME0Mt4ph1/view', 'Face Pemain Manual')">
-                    🔓 Download File Face Pemain
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 10 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/ZfBF3-xXTvc/maxresdefault.jpg" alt="Thumbnail Background FMM26" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">10. Cara Ganti Background FM 26 Mobile</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> UI Custom Background Pack<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1hmsRbNn7jNQoG43_xiQBooSxivpitUiA/view', 'Background FM26')">
-                    🔓 Download File Background Pack
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 11 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/wF6TBPqeG74/maxresdefault.jpg" alt="Thumbnail Background Card FMM26" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">11. Cara Ganti Background Card FMM26</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> UI Player Card Template Pack<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/1g3qW9F6Etk2YHv9Mb6RCvTP9ZH2ZhLYC/view?usp=drivesdk', 'Background Card Template')">
-                    🔓 Download File Background Card Template
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 12 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/C1c7f5J86Ns/maxresdefault.jpg" alt="Thumbnail Facepack No Selfie" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">12. Cara Ganti Face Pack Manager 26 Mobile Tanpa Selfie</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Manager Profile Facepack Fix<br>
-                <strong>Status File:</strong> Terverifikasi (Google Drive)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://drive.google.com/file/d/18QMUP4ZkhrrvHDbm02phqb_TReP4ATwL/view?usp=drivesdk', 'Facepack Manager Tanpa Selfie')">
-                    🔓 Download File Face Pack Manager
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <!-- ITEM 13 -->
-    <div class="download-box">
-        <img src="https://img.youtube.com/vi/EWyjmpG-biY/maxresdefault.jpg" alt="Thumbnail Pasang Face Pack FMM26" class="thumbnail-img" onclick="bukaIklanDirect()">
-        <div class="box-content">
-            <div class="file-title">13. Cara Pasang Face Pack FMM26 (.fmf)</div>
-            <div class="file-info">
-                <strong>Kategori:</strong> Megapack Real Player Faces<br>
-                <strong>Status File:</strong> Terverifikasi (MediaFire)
-            </div>
-            <div class="btn-group">
-                <a href="https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5" target="_blank" class="btn btn-start" onclick="prosesSafelink(this, 'https://www.mediafire.com/file/dhwiwmur37n05ze/Faces.fmf/file', 'Faces.fmf Megapack')">
-                    🔓 Download Faces.fmf Megapack
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="ad-slot">
-        <script> atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script> <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script> 
-    </div>
-
-    <div class="note">
-        *Melihat atau membiarkan iklan tayang saat menunggu hitung mundur sangat membantu perkembangan channel YouTube MANAGER ABAL-ABAL. Terima kasih atas dukungannya!
-    </div>
-</div>
-
-<script>
-    function bukaIklanDirect() {
-        window.open('https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5', '_blank');
-    }
-
-    let iklanSearchTerbuka = false;
-    function bukaIklanSearch() {
-        if (!iklanSearchTerbuka) {
-            bukaIklanDirect();
-            iklanSearchTerbuka = true;
-        }
-    }
-
-    function toggleGuide() {
-        const content = document.getElementById('guideContent');
-        const icon = document.getElementById('guideIcon');
-        
-        if (content.style.display === 'none') {
-            content.style.display = 'block';
-            icon.innerHTML = '▼';
-        } else {
-            bukaIklanDirect();
-            content.style.display = 'none';
-            icon.innerHTML = '▲';
-        }
-    }
-
-    function prosesSafelink(anchorElement, realDownloadUrl, fileName) {
-        if (anchorElement.classList.contains('btn-waiting') || anchorElement.classList.contains('btn-go')) {
-            return;
-        }
-
-        let timeLeft = 10;
-        const parentGroup = anchorElement.parentElement;
-        
-        anchorElement.style.display = 'none';
-
-        const countdownBtn = document.createElement('button');
-        countdownBtn.className = 'btn btn-waiting';
-        countdownBtn.innerHTML = `⏳ Memproses File... (${timeLeft}s)`;
-        parentGroup.appendChild(countdownBtn);
-
-        const timer = setInterval(() => {
-            timeLeft--;
-            countdownBtn.innerHTML = `⏳ Memproses File... (${timeLeft}s)`;
-
-            if (timeLeft <= 0) {
-                clearInterval(timer);
-                countdownBtn.className = 'btn btn-go';
-                countdownBtn.innerHTML = '🚀 DOWNLOAD SEKARANG';
-                
-                countdownBtn.onclick = function() {
-                    // REKAM EVENT KE GOOGLE ANALYTICS
-                    if (typeof gtag === 'function') {
-                        gtag('event', 'file_download', {
-                            'file_name': fileName || 'Unknown File',
-                            'file_url': realDownloadUrl
-                        });
+        // =====================================================================
+        // DATA DAFTAR MOD (CUKUP TAMBAH / EDIT DI SINI SAJA UNTUK UPDATE FILE)
+        // =====================================================================
+        const MOD_LIST = [
+            {
+                id: '01',
+                title: 'Stadium Pack Indonesia',
+                categoryLabel: 'Stadium Pack Mod',
+                tags: ['fmm', 'stadium-skin'],
+                badge: 'POPULER',
+                badgeType: 'popular',
+                host: 'GDrive',
+                format: 'ZIP',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'iBTUmubVLC8',
+                tutorialUrl: 'https://youtu.be/iBTUmubVLC8',
+                downloads: [
+                    {
+                        label: '🔓 Buka Link Download',
+                        readyLabel: 'Download Stadium Pack',
+                        url: 'https://drive.google.com/file/d/1eJ81NqTFl6msyslt4pOT9fR7BXfyJxhi/view?usp=drivesdk',
+                        analyticsName: 'Stadium Pack Indonesia'
                     }
-
-                    window.open(realDownloadUrl, '_blank');
-                };
+                ]
+            },
+            {
+                id: '02',
+                title: 'eFootball Mod & Data OBB Terbaru',
+                categoryLabel: 'Game APK & Data OBB',
+                tags: ['efootball'],
+                badge: 'TERBARU',
+                badgeType: 'new',
+                host: 'GDrive & MediaFire',
+                format: 'APK + ZIP',
+                size: 'Android',
+                password: 'Tanpa Password',
+                youtubeId: '8lbfZo5517k',
+                tutorialUrl: 'https://youtu.be/8lbfZo5517k?si=QWVsmL1w0rKAA0qI',
+                downloads: [
+                    {
+                        label: '🔓 1. Download APK Game',
+                        readyLabel: '1. Download APK Game',
+                        url: 'https://drive.google.com/file/d/1RbgfFFDKnH1rl8kATYB77VYFufjNo0V3/view?usp=drivesdk',
+                        analyticsName: 'eFootball Mod APK'
+                    },
+                    {
+                        label: '🔓 2. Download File OBB (ZIP)',
+                        readyLabel: '2. Download File OBB (ZIP)',
+                        url: 'https://www.mediafire.com/file/q78g2ut4m1fixxg/jp.konami.pesam.zip/file',
+                        analyticsName: 'eFootball OBB ZIP'
+                    }
+                ]
+            },
+            {
+                id: '03',
+                title: 'Cara Pasang Card Pemain di Football Manager 26 Mobile',
+                categoryLabel: 'UI Player Card Custom Mod',
+                tags: ['fmm', 'face-ui'],
+                badge: 'TERBARU',
+                badgeType: 'new',
+                host: 'GDrive',
+                format: 'ZIP / PNG',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'iul1yJ61skQ',
+                tutorialUrl: 'https://youtu.be/iul1yJ61skQ?si=F0TnGD1vH7pwU8HC',
+                downloads: [
+                    {
+                        label: '🔓 Buka Link Download',
+                        readyLabel: 'Download Card Pemain',
+                        url: 'https://drive.google.com/file/d/102CaafT5vR9rOvNBM9OkxKVCSczg-En0/view?usp=drivesdk',
+                        analyticsName: 'Card Pemain FMM26'
+                    }
+                ]
+            },
+            {
+                id: '04',
+                title: 'Patch Skin World Cup 2026',
+                categoryLabel: 'Mod Grafis FMM',
+                tags: ['fmm', 'stadium-skin'],
+                host: 'GDrive',
+                format: 'ZIP',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'MOpL6vPdcus',
+                tutorialUrl: 'https://youtu.be/MOpL6vPdcus',
+                downloads: [
+                    {
+                        label: '🔓 Buka Link Download',
+                        readyLabel: 'Download Skin WC 2026',
+                        url: 'https://drive.google.com/file/d/1RcCDBK_DdCbK6K3f4n8gU9LZgnl7i7qL/view',
+                        analyticsName: 'Skin World Cup 2026'
+                    }
+                ]
+            },
+            {
+                id: '05',
+                title: 'Patch Stadium FMM2026',
+                categoryLabel: 'Stadium Pack Mod',
+                tags: ['fmm', 'stadium-skin'],
+                host: 'GDrive',
+                format: 'ZIP',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 's71q-dMRMYc',
+                tutorialUrl: 'https://youtu.be/s71q-dMRMYc',
+                downloads: [
+                    {
+                        label: '🔓 Buka Link Download',
+                        readyLabel: 'Download Stadium FMM26',
+                        url: 'https://drive.google.com/file/d/12voVC1eN5FNcKREeilpdk1lIkmUWO57V/view',
+                        analyticsName: 'Stadium FMM2026'
+                    }
+                ]
+            },
+            {
+                id: '06',
+                title: 'Cloning eFootball Terbaru (Juni 2026)',
+                categoryLabel: 'Tools & Data Clone eFootball',
+                tags: ['efootball'],
+                host: 'GDrive & MediaFire',
+                format: 'APK + TAR',
+                size: '2 Akun',
+                password: 'Tanpa Password',
+                youtubeId: 'vZIfTqRBLso',
+                tutorialUrl: 'https://youtu.be/vZIfTqRBLso',
+                downloads: [
+                    {
+                        label: '🔓 1. APK Dual Space',
+                        readyLabel: '1. APK Dual Space',
+                        url: 'https://drive.google.com/file/d/1lGcgnbtmJkvkyIoO6WqS_Wm_eMFhXaqJ/view',
+                        analyticsName: 'Dual Space eFootball'
+                    },
+                    {
+                        label: '🔓 2. Root Explorer',
+                        readyLabel: '2. Root Explorer',
+                        url: 'https://drive.google.com/file/d/1sxBKumsv8xtulpWaJOQ8a_eMMde44Anl/view',
+                        analyticsName: 'Root Explorer'
+                    },
+                    {
+                        label: '🔓 3. File Data Clone (.tar)',
+                        readyLabel: '3. File Data Clone (.tar)',
+                        url: 'https://www.mediafire.com/file/rqu4iv4wkv90zs0/konami04.06.26.tar/file',
+                        analyticsName: 'Data Clone TAR'
+                    }
+                ]
+            },
+            {
+                id: '07',
+                title: 'Football Manager 2021 Touch Android',
+                categoryLabel: 'Full Game APK & DATA',
+                tags: ['fmm'],
+                host: 'MediaFire',
+                format: 'APK + ZIP',
+                size: 'Full Game',
+                password: 'Tanpa Password',
+                youtubeId: 'N3bx3iMvKNA',
+                tutorialUrl: 'https://youtu.be/N3bx3iMvKNA',
+                downloads: [
+                    {
+                        label: '🔓 1. Download APK FM21 Touch',
+                        readyLabel: '1. Download APK FM21 Touch',
+                        url: 'https://www.mediafire.com/file/pdtp61f7yxljp0v/APK_FM-2021-touch-v21.3.0-paid_by_Adsyah.apk/file',
+                        analyticsName: 'APK FM21 Touch'
+                    },
+                    {
+                        label: '🔓 2. Download DATA OBB',
+                        readyLabel: '2. Download DATA OBB',
+                        url: 'https://www.mediafire.com/file/5gv1ppnnl5o7hr8/DATA_FM_2021-touch-v21.3.0_by_Adsyah.zip/file',
+                        analyticsName: 'DATA OBB FM21 Touch'
+                    }
+                ]
+            },
+            {
+                id: '08',
+                title: 'eFootball 2026 Config Anti Lag',
+                categoryLabel: 'Game Performance Config',
+                tags: ['efootball'],
+                host: 'GDrive',
+                format: 'ZIP / Config',
+                size: 'Ringan',
+                password: 'Tanpa Password',
+                youtubeId: 'WzI03ZxtrTk',
+                tutorialUrl: 'https://youtu.be/WzI03ZxtrTk',
+                downloads: [
+                    {
+                        label: '🔓 Download Config Anti Lag',
+                        readyLabel: 'Download Config Anti Lag',
+                        url: 'https://drive.google.com/file/d/1sj6tnoQPMFcsXcSIbjBCxswF5krrRQyr/view?usp=drivesdk',
+                        analyticsName: 'Config Anti Lag'
+                    }
+                ]
+            },
+            {
+                id: '09',
+                title: 'Cara Pasang Face Pemain Secara Manual',
+                categoryLabel: 'Player Facepack Manual Custom',
+                tags: ['fmm', 'face-ui'],
+                host: 'GDrive',
+                format: 'PNG + Config',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'ZqgnSntTUEk',
+                tutorialUrl: 'https://youtu.be/ZqgnSntTUEk',
+                downloads: [
+                    {
+                        label: '🔓 Download File Face Pemain',
+                        readyLabel: 'Download Face Pemain',
+                        url: 'https://drive.google.com/file/d/1deqWRLWLE-cDvZiKTAfKIwzME0Mt4ph1/view',
+                        analyticsName: 'Face Pemain Manual'
+                    }
+                ]
+            },
+            {
+                id: '10',
+                title: 'Cara Ganti Background FM 26 Mobile',
+                categoryLabel: 'UI Custom Background Pack',
+                tags: ['fmm', 'face-ui', 'stadium-skin'],
+                host: 'GDrive',
+                format: 'ZIP',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'ZfBF3-xXTvc',
+                tutorialUrl: 'https://youtu.be/ZfBF3-xXTvc',
+                downloads: [
+                    {
+                        label: '🔓 Download File Background Pack',
+                        readyLabel: 'Download Background Pack',
+                        url: 'https://drive.google.com/file/d/1hmsRbNn7jNQoG43_xiQBooSxivpitUiA/view',
+                        analyticsName: 'Background FM26'
+                    }
+                ]
+            },
+            {
+                id: '11',
+                title: 'Cara Ganti Background Card FMM26',
+                categoryLabel: 'UI Player Card Template Pack',
+                tags: ['fmm', 'face-ui'],
+                host: 'GDrive',
+                format: 'ZIP',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'wF6TBPqeG74',
+                tutorialUrl: 'https://youtu.be/wF6TBPqeG74',
+                downloads: [
+                    {
+                        label: '🔓 Download Card Template',
+                        readyLabel: 'Download Card Template',
+                        url: 'https://drive.google.com/file/d/1g3qW9F6Etk2YHv9Mb6RCvTP9ZH2ZhLYC/view?usp=drivesdk',
+                        analyticsName: 'Background Card Template'
+                    }
+                ]
+            },
+            {
+                id: '12',
+                title: 'Cara Ganti Face Pack Manager 26 Mobile Tanpa Selfie',
+                categoryLabel: 'Manager Profile Facepack Fix',
+                tags: ['fmm', 'face-ui'],
+                host: 'GDrive',
+                format: 'ZIP',
+                size: 'FMM 26',
+                password: 'Tanpa Password',
+                youtubeId: 'C1c7f5J86Ns',
+                tutorialUrl: 'https://youtu.be/C1c7f5J86Ns',
+                downloads: [
+                    {
+                        label: '🔓 Download File Face Manager',
+                        readyLabel: 'Download Face Manager',
+                        url: 'https://drive.google.com/file/d/18QMUP4ZkhrrvHDbm02phqb_TReP4ATwL/view?usp=drivesdk',
+                        analyticsName: 'Facepack Manager Tanpa Selfie'
+                    }
+                ]
+            },
+            {
+                id: '13',
+                title: 'Cara Pasang Face Pack FMM26 (.fmf)',
+                categoryLabel: 'Megapack Real Player Faces',
+                tags: ['fmm', 'face-ui'],
+                badge: 'POPULER',
+                badgeType: 'popular',
+                host: 'MediaFire',
+                format: '.FMF',
+                size: 'Megapack',
+                password: 'Tanpa Password',
+                youtubeId: 'EWyjmpG-biY',
+                tutorialUrl: 'https://youtu.be/EWyjmpG-biY',
+                downloads: [
+                    {
+                        label: '🔓 Download Faces.fmf Megapack',
+                        readyLabel: 'Download Faces.fmf',
+                        url: 'https://www.mediafire.com/file/dhwiwmur37n05ze/Faces.fmf/file',
+                        analyticsName: 'Faces.fmf Megapack'
+                    }
+                ]
             }
-        }, 1000);
-    }
+        ];
 
-    function filterLinks() {
-        const input = document.getElementById('searchInput');
-        const filter = input.value.toLowerCase();
-        const boxes = document.getElementsByClassName('download-box');
-        const adSlots = document.getElementsByClassName('ad-slot');
-        const noResults = document.getElementById('noResultsMessage');
-        let totalVisible = 0;
+        // =====================================================================
+        // HELPER INJECT SCRIPT IKLAN KE DALAM ELEMEN DOM (NATIVE & 300x250)
+        // =====================================================================
+        function loadAdsterraIframe(containerEl, key, width, height) {
+            if (!containerEl || !key) return;
+            containerEl.innerHTML = '';
 
-        for (let i = 0; i < boxes.length; i++) {
-            const title = boxes[i].getElementsByClassName('file-title')[0].innerText.toLowerCase();
-            const info = boxes[i].getElementsByClassName('file-info')[0].innerText.toLowerCase();
-            
-            if (title.includes(filter) || info.includes(filter)) {
-                boxes[i].style.display = "block";
-                totalVisible++;
+            const iframe = document.createElement('iframe');
+            iframe.width = width;
+            iframe.height = height;
+            iframe.frameBorder = '0';
+            iframe.scrolling = 'no';
+            iframe.style.border = 'none';
+            iframe.style.overflow = 'hidden';
+            iframe.style.maxWidth = '100%';
+            containerEl.appendChild(iframe);
+
+            const doc = iframe.contentWindow.document;
+            doc.open();
+            doc.write(`
+                <!DOCTYPE html>
+                <html>
+                <head><style>body{margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;}</style></head>
+                <body>
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : '${key}',
+                            'format' : 'iframe',
+                            'height' : ${height},
+                            'width' : ${width},
+                            'params' : {}
+                        };
+                    <\/script>
+                    <script type="text/javascript" src="https://www.highperformanceformat.com/${key}/invoke.js"><\/script>
+                </body>
+                </html>
+            `);
+            doc.close();
+        }
+
+        function createNativeAdSlot(slotNumber) {
+            const slot = document.createElement('div');
+            slot.className = 'native-ad-slot';
+            slot.innerHTML = `
+                <div class="native-ad-header">
+                    <span>Sponsor & Rekomendasi</span>
+                    <span>Ads</span>
+                </div>
+                <div class="native-ad-body" id="nativeAdContainer_${slotNumber}"></div>
+            `;
+
+            const bodyEl = slot.querySelector('.native-ad-body');
+
+            if (ADSTERRA_NATIVE_KEY) {
+                const containerDiv = document.createElement('div');
+                containerDiv.id = `container-${ADSTERRA_NATIVE_KEY}`;
+                bodyEl.appendChild(containerDiv);
+
+                const script = document.createElement('script');
+                script.async = true;
+                script.setAttribute('data-cfasync', 'false');
+                script.src = `https://pl30212425.effectivecpmnetwork.com/${ADSTERRA_NATIVE_KEY}/invoke.js`;
+                bodyEl.appendChild(script);
             } else {
-                boxes[i].style.display = "none";
+                // Fallback pakai banner 728x90 / 300x250 jika Native Key belum diisi
+                const fallbackKey = ADSTERRA_300X250_KEY || '87e5082d860101407464681673d2af16';
+                const w = ADSTERRA_300X250_KEY ? 300 : 728;
+                const h = ADSTERRA_300X250_KEY ? 250 : 90;
+                bodyEl.style.overflowX = 'auto';
+                loadAdsterraIframe(bodyEl, fallbackKey, w, h);
+            }
+
+            return slot;
+        }
+
+        // =====================================================================
+        // RENDER KARTU MOD DARI ARRAY + SISIPKAN NATIVE BANNER DI TENGAH GRID
+        // =====================================================================
+        function renderModCards() {
+            const grid = document.getElementById('modGrid');
+            if (!grid) return;
+
+            grid.innerHTML = MOD_LIST.map(item => {
+                const safeTitle = item.title.replace(/'/g, "\\'");
+                const fallbackText = encodeURIComponent(item.title);
+                const badgeHtml = item.badge
+                    ? `<span class="badge-tag ${item.badgeType === 'popular' ? 'popular' : ''}">${item.badge}</span>`
+                    : '';
+
+                const downloadButtonsHtml = item.downloads.map(dl => {
+                    const safeUrl = dl.url.replace(/'/g, "\\'");
+                    const safeName = (dl.analyticsName || item.title).replace(/'/g, "\\'");
+                    const cleanReadyLabel = (dl.readyLabel || dl.label.replace(/^🔓\s*/, '')).replace(/'/g, "\\'");
+                    return `
+                        <a href="${ADSTERRA_DIRECT_LINK}" target="_blank" class="btn-action btn-unlock"
+                           onclick="prosesSafelink(this, '${safeUrl}', '${safeName}', '${cleanReadyLabel}')">
+                            ${dl.label}
+                        </a>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="mod-card" data-category="${item.tags.join(' ')}">
+                        <div class="thumb-box" onclick="bukaIklanDirect()">
+                            <div class="thumb-top-badges">
+                                <span class="badge-index">#${item.id}</span>
+                                ${badgeHtml}
+                            </div>
+                            <span class="badge-host">${item.host}</span>
+                            <img src="https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg"
+                                 alt="${item.title}"
+                                 loading="lazy"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x338/161f32/94a3b8?text=${fallbackText}';">
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta-top">
+                                <div class="card-category">${item.categoryLabel}</div>
+                                <button type="button" class="btn-share-icon" onclick="shareMod('${safeTitle}')" title="Salin / Bagikan Link">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                    Bagikan
+                                </button>
+                            </div>
+                            <h2 class="card-title">${item.title}</h2>
+                            <div class="file-specs">
+                                <span class="spec-pill">📦 ${item.format}</span>
+                                <span class="spec-pill">📱 ${item.size}</span>
+                                <span class="spec-pill no-pass">🔓 ${item.password}</span>
+                            </div>
+                            <a href="${item.tutorialUrl}" target="_blank" rel="noopener noreferrer" class="tutorial-link">
+                                ▶ Lihat Tutorial
+                            </a>
+                            <div class="card-actions">
+                                ${downloadButtonsHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            refreshInFeedNativeAds();
+        }
+
+        function refreshInFeedNativeAds() {
+            const grid = document.getElementById('modGrid');
+            if (!grid) return;
+
+            grid.querySelectorAll('.native-ad-slot').forEach(el => el.remove());
+
+            const visibleCards = Array.from(grid.querySelectorAll('.mod-card'))
+                .filter(card => card.style.display !== 'none');
+
+            // Sisipkan Native Banner setelah kartu ke-4 dan ke-8 yang terlihat
+            const insertPositions = [4, 8];
+            let slotIndex = 1;
+
+            insertPositions.forEach(pos => {
+                if (visibleCards.length > pos) {
+                    const targetCard = visibleCards[pos];
+                    const adSlot = createNativeAdSlot(slotIndex++);
+                    grid.insertBefore(adSlot, targetCard);
+                }
+            });
+        }
+
+        let currentCategory = 'all';
+        let iklanSearchTerbuka = false;
+
+        // --- SCROLL HANDLER: TRANSISI HERO CHANNEL + TOMBOL BACK TO TOP ---
+        function handlePageScroll() {
+            const navbar = document.getElementById('topNavbar');
+            const heroCard = document.getElementById('heroChannelCard');
+            const backTopBtn = document.getElementById('backToTopBtn');
+
+            if (navbar && heroCard) {
+                const heroBottom = heroCard.getBoundingClientRect().bottom;
+                const navHeight = navbar.offsetHeight;
+
+                if (heroBottom <= navHeight + 8) {
+                    navbar.classList.add('is-scrolled');
+                    heroCard.classList.add('is-docked');
+                } else {
+                    navbar.classList.remove('is-scrolled');
+                    heroCard.classList.remove('is-docked');
+                }
+            }
+
+            if (backTopBtn) {
+                if (window.scrollY > 360) {
+                    backTopBtn.classList.add('visible');
+                } else {
+                    backTopBtn.classList.remove('visible');
+                }
             }
         }
 
-        for (let j = 1; j < adSlots.length - 1; j++) {
-            if (filter !== "") {
-                adSlots[j].style.display = "none";
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- SHARE / SALIN LINK MOD ---
+        function showToast(message) {
+            const toast = document.getElementById('toastNotif');
+            if (!toast) return;
+            toast.innerText = message;
+            toast.classList.add('show');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2400);
+        }
+
+        function shareMod(title) {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?q=${encodeURIComponent(title)}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: `${title} - MANAGER ABAL-ABAL`,
+                    text: `Download ${title} dari channel MANAGER ABAL-ABAL:`,
+                    url: shareUrl
+                }).catch(() => {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showToast('✓ Link mod berhasil disalin!');
+                }).catch(() => {
+                    showToast('✓ Link siap dibagikan!');
+                });
             } else {
-                adSlots[j].style.display = "flex";
+                const tempInput = document.createElement('input');
+                tempInput.value = shareUrl;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('✓ Link mod berhasil disalin!');
             }
         }
 
-        if (totalVisible === 0) {
-            noResults.style.display = "block";
-        } else {
-            noResults.style.display = "none";
-        }
-    }
+        window.addEventListener('scroll', handlePageScroll, { passive: true });
+        window.addEventListener('resize', handlePageScroll, { passive: true });
 
-    window.addEventListener('DOMContentLoaded', function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const query = urlParams.get('q') || urlParams.get('cari');
-        
-        if (query) {
-            const searchInput = document.getElementById('searchInput');
-            searchInput.value = decodeURIComponent(query);
-            filterLinks();
+        function trackSaweriaClick(placement) {
+            if (typeof gtag === 'function') {
+                gtag('event', 'saweria_click', {
+                    'placement': placement || 'unknown'
+                });
+            }
         }
-    });
-</script>
 
-<!-- SCRIPT ADSTERRA SOCIAL BAR (OTOMATIS MELAYANG DI HP & PC) -->
-<script src="https://pl30212425.effectivecpmnetwork.com/55/9e/07/559e07a11ded21f9cbf1db19e0b84632.js"></script>
+        function bukaIklanDirect() {
+            window.open(ADSTERRA_DIRECT_LINK, '_blank');
+        }
+
+        function bukaIklanSearch() {
+            if (!iklanSearchTerbuka) {
+                bukaIklanDirect();
+                iklanSearchTerbuka = true;
+            }
+        }
+
+        function openGuideModal() {
+            document.getElementById('guideModal').classList.add('open');
+        }
+
+        function closeGuideModal() {
+            bukaIklanDirect();
+            document.getElementById('guideModal').classList.remove('open');
+        }
+
+        function selectCategory(chipElement, category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-chip').forEach(btn => btn.classList.remove('active'));
+            chipElement.classList.add('active');
+            applyFilters();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            applyFilters();
+            input.focus();
+        }
+
+        function applyFilters() {
+            const input = document.getElementById('searchInput');
+            const filterText = input.value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            const cards = document.querySelectorAll('.mod-card');
+            const noResults = document.getElementById('noResultsMessage');
+            const counter = document.getElementById('itemCounter');
+
+            clearBtn.style.display = filterText.length > 0 ? 'flex' : 'none';
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').innerText.toLowerCase();
+                const categoryText = card.querySelector('.card-category').innerText.toLowerCase();
+                const cardCats = card.getAttribute('data-category') || '';
+
+                const matchesSearch = title.includes(filterText) || categoryText.includes(filterText);
+                const matchesCat = currentCategory === 'all' || cardCats.includes(currentCategory);
+
+                if (matchesSearch && matchesCat) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            counter.innerText = `${visibleCount} File Tersedia`;
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            refreshInFeedNativeAds();
+        }
+
+        // =====================================================================
+        // PROSES SAFELINK + BANNER 300x250 + PENANDA FILE YANG SUDAH DIUNDUH
+        // =====================================================================
+        function prosesSafelink(anchorElement, realDownloadUrl, fileName, readyLabel) {
+            if (anchorElement.classList.contains('btn-waiting') || anchorElement.classList.contains('btn-ready')) {
+                return;
+            }
+
+            let timeLeft = 10;
+            const parentGroup = anchorElement.parentElement;
+            const shortName = readyLabel || fileName || 'File Mod';
+
+            anchorElement.style.display = 'none';
+
+            // Munculkan kotak banner 300x250 di atas tombol hitung mundur (1x per kartu)
+            if (!parentGroup.querySelector('.countdown-ad-box')) {
+                const adBox = document.createElement('div');
+                adBox.className = 'countdown-ad-box';
+                adBox.innerHTML = `
+                    <span class="countdown-ad-tag">Advertisement • Tunggu Sebentar</span>
+                    <div class="countdown-ad-frame"></div>
+                `;
+                parentGroup.insertBefore(adBox, parentGroup.firstChild);
+
+                const adFrame = adBox.querySelector('.countdown-ad-frame');
+                if (ADSTERRA_300X250_KEY) {
+                    loadAdsterraIframe(adFrame, ADSTERRA_300X250_KEY, 300, 250);
+                } else {
+                    // Placeholder sponsor resmi sampai ADSTERRA_300X250_KEY diisi
+                    adFrame.style.minHeight = 'auto';
+                    adFrame.style.width = '100%';
+                    adFrame.style.padding = '12px';
+                    adFrame.innerHTML = `
+                        <a href="${ADSTERRA_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
+                           style="display:block;width:100%;text-align:center;text-decoration:none;color:#f8fafc;">
+                            <div style="font-size:11px;color:#10b981;font-weight:700;margin-bottom:3px;">⚡ SERVER DOWNLOAD SIAP</div>
+                            <div style="font-size:12px;color:#94a3b8;">Link Google Drive / MediaFire sedang disiapkan otomatis...</div>
+                        </a>
+                    `;
+                }
+            }
+
+            const countdownBtn = document.createElement('button');
+            countdownBtn.type = 'button';
+            countdownBtn.className = 'btn-action btn-waiting';
+            countdownBtn.innerHTML = `⏳ Menyiapkan ${shortName}... (${timeLeft}s)`;
+            parentGroup.insertBefore(countdownBtn, anchorElement);
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownBtn.innerHTML = `⏳ Menyiapkan ${shortName}... (${timeLeft}s)`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    countdownBtn.className = 'btn-action btn-ready';
+                    countdownBtn.innerHTML = `🚀 ${shortName} (Siap)`;
+
+                    countdownBtn.onclick = function() {
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'file_download', {
+                                'file_name': fileName || 'Unknown File',
+                                'file_url': realDownloadUrl
+                            });
+                        }
+
+                        // Tandai tombol ini sudah pernah diklik agar user tidak bingung saat ada 2-3 file
+                        countdownBtn.className = 'btn-action btn-downloaded';
+                        countdownBtn.innerHTML = `✅ ${shortName} (Sudah Dibuka • Klik Ulang)`;
+
+                        window.open(realDownloadUrl, '_blank');
+                    };
+                }
+            }, 1000);
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            renderModCards();
+            handlePageScroll();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('q') || urlParams.get('cari');
+
+            if (query) {
+                const searchInput = document.getElementById('searchInput');
+                searchInput.value = decodeURIComponent(query);
+                applyFilters();
+            } else {
+                document.getElementById('itemCounter').innerText = `${MOD_LIST.length} File Tersedia`;
+            }
+        });
+    </script>
+
+    <!-- SCRIPT ADSTERRA SOCIAL BAR (OTOMATIS MELAYANG DI HP & PC) -->
+    <script src="https://pl30212425.effectivecpmnetwork.com/55/9e/07/559e07a11ded21f9cbf1db19e0b84632.js"></script>
 
 </body>
 </html>
