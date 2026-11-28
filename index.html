@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mod Hub - MANAGER ABAL-ABAL (@bagiustuta)</title>
 
-    <!-- 1. SCRIPT POPUNDER ADSTERRA (Tempel kode script Popunder milikmu di bawah ini) -->
-    <!-- Contoh: <script type='text/javascript' src='//pl12345678.effectivecpmnetwork.com/xx/xx/xx/xxxxxxxx.js'></script> -->
+    <!-- SCRIPT POPUNDER ADSTERRA -->
+    <script data-cfasync="false" src="https://abscloud.org/1/526c9b13dd517acae984df9af2f48548"></script>
 
     <!-- GOOGLE ANALYTICS (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SCBLG7PZE"></script>
@@ -76,12 +76,12 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid transparent;
-            padding: 11px 16px;
+            padding: 10px 14px;
             transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
         }
 
         .navbar.is-scrolled {
-            background: rgba(9, 13, 22, 0.94);
+            background: rgba(9, 13, 22, 0.95);
             border-bottom-color: var(--border-subtle);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
@@ -92,15 +92,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
             min-height: 38px;
         }
 
-        /* --- BRAND POJOK KIRI ATAS (MUNCUL SAAT SCROLL) --- */
+        /* --- BRAND POJOK KIRI ATAS (ANTI TABRAKAN DI LAYAR HP) --- */
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             text-decoration: none;
             color: inherit;
             opacity: 0;
@@ -108,6 +108,10 @@
             pointer-events: none;
             transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            margin-right: 4px;
         }
 
         .navbar.is-scrolled .brand {
@@ -117,8 +121,8 @@
         }
 
         .brand-avatar {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--accent);
@@ -127,21 +131,31 @@
             box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
         }
 
+        .brand-text {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
         .brand-text h1 {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.2px;
             color: var(--text-primary);
             line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .brand-text span {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--accent);
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .brand-text span::before {
@@ -151,29 +165,88 @@
             border-radius: 50%;
             background: var(--accent);
             display: inline-block;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* --- LANGUAGE SWITCHER PILL --- */
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 2px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 7px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #052e16;
         }
 
         .btn-guide-trigger {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             color: var(--text-primary);
-            padding: 8px 13px;
-            border-radius: 10px;
-            font-size: 12.5px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             transition: all 0.2s ease;
             flex-shrink: 0;
-            margin-left: auto;
+            white-space: nowrap;
         }
 
         .btn-guide-trigger:hover, .btn-guide-trigger:active {
             border-color: var(--accent);
             background: var(--accent-soft);
             color: var(--accent);
+        }
+
+        @media (max-width: 390px) {
+            .brand-avatar {
+                width: 30px;
+                height: 30px;
+            }
+            .brand-text h1 {
+                font-size: 12px;
+            }
+            .brand-text span {
+                font-size: 10px;
+            }
+            .btn-guide-trigger {
+                padding: 6px 8px;
+                font-size: 11px;
+            }
+            .btn-guide-trigger svg {
+                display: none;
+            }
         }
 
         /* --- MAIN WRAPPER --- */
@@ -484,6 +557,39 @@
             }
         }
 
+        /* --- TOMBOL TUTUP IKLAN (X) SETELAH 10 DETIK --- */
+        .ad-close-badge {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+            user-select: none;
+        }
+
+        .btn-close-ad {
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            color: #fca5a5;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-close-ad:hover, .btn-close-ad:active {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
         /* --- IN-FEED NATIVE BANNER DI TENGAH GRID --- */
         .native-ad-slot {
             grid-column: 1 / -1;
@@ -496,6 +602,7 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            transition: opacity 0.25s ease;
         }
 
         .native-ad-header {
@@ -503,6 +610,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             margin-bottom: 8px;
             font-size: 10px;
             font-weight: 700;
@@ -516,16 +624,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 90px;
+            min-height: 100px;
         }
 
         /* --- KOTAK BANNER 300x250 SAAT COUNTDOWN --- */
         .countdown-ad-box {
             margin-bottom: 10px;
-            background: rgba(9, 13, 22, 0.75);
+            background: rgba(9, 13, 22, 0.8);
             border: 1px dashed rgba(245, 158, 11, 0.35);
             border-radius: 12px;
-            padding: 8px 6px 10px;
+            padding: 8px 8px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -533,19 +641,27 @@
             animation: fadeSlideIn 0.25s ease-out;
         }
 
+        .countdown-ad-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
         .countdown-ad-tag {
             font-size: 9px;
             font-weight: 700;
-            letter-spacing: 0.9px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             color: var(--text-muted);
-            margin-bottom: 6px;
         }
 
         .countdown-ad-frame {
             width: 300px;
             max-width: 100%;
-            min-height: 250px;
+            height: 250px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1153,10 +1269,19 @@
                     <span>@bagiustuta • Mod Hub</span>
                 </div>
             </a>
-            <button type="button" class="btn-guide-trigger" onclick="openGuideModal()">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                Cara Download
-            </button>
+
+            <div class="nav-controls">
+                <!-- PILIH BAHASA ID / EN -->
+                <div class="lang-switch" role="group" aria-label="Pilih Bahasa / Language">
+                    <button type="button" class="lang-btn active" id="langBtnId" onclick="setLanguage('id')">ID</button>
+                    <button type="button" class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">EN</button>
+                </div>
+
+                <button type="button" class="btn-guide-trigger" onclick="openGuideModal()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span id="txtGuideBtn">Cara Download</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -1171,9 +1296,9 @@
                     onerror="this.src='https://ui-avatars.com/api/?name=Manager+Abal&background=10b981&color=052e16&bold=true'"
                 >
                 <div class="channel-meta">
-                    <div class="channel-badge">✓ Sumber Resmi</div>
+                    <div class="channel-badge" id="txtOfficialBadge">✓ Sumber Resmi</div>
                     <div class="channel-name">MANAGER ABAL-ABAL</div>
-                    <div class="channel-handle">youtube.com/@bagiustuta • Mod & Tutorial</div>
+                    <div class="channel-handle" id="txtChannelSub">youtube.com/@bagiustuta • Mod & Tutorial</div>
                 </div>
             </div>
             <div class="hero-actions">
@@ -1183,7 +1308,7 @@
                 </a>
                 <a href="https://saweria.co/Bagiustuta" target="_blank" rel="noopener noreferrer" class="btn-saweria" onclick="trackSaweriaClick('hero_button')">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-                    Dukung Saweria
+                    <span id="txtSaweriaHero">Dukung Saweria</span>
                 </a>
             </div>
         </section>
@@ -1200,7 +1325,7 @@
 
             <div class="filter-bar">
                 <div class="category-scroll" id="categoryScroll">
-                    <button type="button" class="cat-chip active" data-cat="all" onclick="selectCategory(this, 'all')">Semua File</button>
+                    <button type="button" class="cat-chip active" data-cat="all" id="chipAll" onclick="selectCategory(this, 'all')">Semua File</button>
                     <button type="button" class="cat-chip" data-cat="fmm" onclick="selectCategory(this, 'fmm')">FM Mobile 26</button>
                     <button type="button" class="cat-chip" data-cat="efootball" onclick="selectCategory(this, 'efootball')">eFootball</button>
                     <button type="button" class="cat-chip" data-cat="stadium-skin" onclick="selectCategory(this, 'stadium-skin')">Stadium & Skin</button>
@@ -1210,12 +1335,18 @@
             </div>
         </section>
 
-        <!-- TOP AD BANNER -->
+        <!-- TOP AD BANNER (728x90) -->
         <div class="ad-wrapper">
             <span class="ad-label">Advertisement</span>
             <div class="ad-scroll-inner">
                 <script>
-                    atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                    atOptions = {
+                        'key' : '87e5082d860101407464681673d2af16',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
                 </script>
                 <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script>
             </div>
@@ -1224,19 +1355,25 @@
         <!-- EMPTY SEARCH STATE -->
         <div id="noResultsMessage" class="empty-state">
             <div class="empty-state-icon">🔎</div>
-            <h3>File tidak ditemukan</h3>
-            <p>Coba gunakan kata kunci lain atau pilih kategori "Semua File".</p>
+            <h3 id="txtEmptyTitle">File tidak ditemukan</h3>
+            <p id="txtEmptyDesc">Coba gunakan kata kunci lain atau pilih kategori "Semua File".</p>
         </div>
 
         <!-- GRID KATALOG DOWNLOAD + NATIVE BANNER DI TENGAH -->
         <section class="mod-grid" id="modGrid"></section>
 
-        <!-- BOTTOM AD BANNER -->
+        <!-- BOTTOM AD BANNER (728x90) -->
         <div class="ad-wrapper">
             <span class="ad-label">Advertisement</span>
             <div class="ad-scroll-inner">
                 <script>
-                    atOptions = { 'key' : '87e5082d860101407464681673d2af16', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                    atOptions = {
+                        'key' : '87e5082d860101407464681673d2af16',
+                        'format' : 'iframe',
+                        'height' : 90,
+                        'width' : 728,
+                        'params' : {}
+                    };
                 </script>
                 <script src="https://www.highperformanceformat.com/87e5082d860101407464681673d2af16/invoke.js"></script>
             </div>
@@ -1249,17 +1386,17 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
                 </div>
                 <div class="support-text">
-                    <h3>Dukung Channel & Request Mod</h3>
-                    <p>Bantu MANAGER ABAL-ABAL terus update mod FMM 26 & eFootball. Bisa titip request mod di pesan Saweria!</p>
+                    <h3 id="txtSupportTitle">Dukung Channel & Request Mod</h3>
+                    <p id="txtSupportDesc">Bantu MANAGER ABAL-ABAL terus update mod FMM 26 & eFootball. Bisa titip request mod di pesan Saweria!</p>
                 </div>
             </div>
             <a href="https://saweria.co/Bagiustuta" target="_blank" rel="noopener noreferrer" class="btn-saweria-solid" onclick="trackSaweriaClick('bottom_card')">
-                Traktir via Saweria →
+                <span id="txtSupportBtn">Traktir via Saweria →</span>
             </a>
         </section>
 
         <!-- FOOTER -->
-        <footer class="footer">
+        <footer class="footer" id="txtFooter">
             Melihat atau membiarkan iklan tayang saat menunggu hitung mundur sangat membantu perkembangan channel YouTube
             <a href="https://youtube.com/@bagiustuta?si=I5sjHW1F7cYzJgXd" target="_blank" rel="noopener noreferrer">MANAGER ABAL-ABAL (@bagiustuta)</a>.
             Terima kasih atas dukungannya!
@@ -1278,10 +1415,10 @@
     <div class="modal-backdrop" id="guideModal" onclick="closeGuideModal(event)">
         <div class="modal-box" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h2>📖 Panduan Tata Cara Download</h2>
+                <h2 id="txtModalTitle">📖 Panduan Tata Cara Download</h2>
                 <button type="button" class="btn-close-modal" onclick="closeGuideModal()">✕</button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" id="txtModalBody">
                 <div class="step-item">
                     <div class="step-badge">1</div>
                     <div>Cari file yang diinginkan lewat <strong>kolom pencarian</strong> atau pilih <strong>filter kategori</strong>.</div>
@@ -1308,37 +1445,117 @@
 
     <script>
         // =====================================================================
-        // PENGATURAN KODE IKLAN ADSTERRA (ISI KEY UNIT IKLANMU DI SINI)
+        // KONFIGURASI ADSTERRA
         // =====================================================================
-        const ADSTERRA_DIRECT_LINK = 'https://www.effectivecpmnetwork.com/fndzdhcqc?key=2d249ac4788a32fb89541e6dc86ee3d5';
+        const ADSTERRA_SMARTLINK_URL = 'https://araplhn.org/4/2d249ac4788a32fb89541e6dc86ee3d5';
+        const ADSTERRA_300X250_KEY   = '132e8fb0a5979b695bab9ed583335784';
+        const ADSTERRA_NATIVE_KEY    = 'e240b1fa9c552b069a7a91bcb3432bed';
+        const ADSTERRA_NATIVE_SCRIPT = 'https://bauval.org/21/e240b1fa9c552b069a7a91bcb3432bed';
 
-        // 1. Isi Key Banner 300x250 dari Adsterra (muncul otomatis saat hitung mundur 10 detik)
-        const ADSTERRA_300X250_KEY = '';
-
-        // 2. Isi Key Native Banner dari Adsterra (muncul di tengah grid setelah setiap 4 kartu)
-        const ADSTERRA_NATIVE_KEY = '';
+        let currentLang = localStorage.getItem('modhub_lang') || 'id';
+        let nativeAdDismissed = false;
+        let nativeTimerInterval = null;
 
         // =====================================================================
-        // DATA DAFTAR MOD (CUKUP TAMBAH / EDIT DI SINI SAJA UNTUK UPDATE FILE)
+        // KAMUS TERJEMAHAN UI (INDONESIA & ENGLISH)
+        // =====================================================================
+        const I18N = {
+            id: {
+                guideBtn: 'Cara Download',
+                officialBadge: '✓ Sumber Resmi',
+                channelSub: 'youtube.com/@bagiustuta • Mod & Tutorial',
+                saweriaHero: 'Dukung Saweria',
+                searchPlaceholder: 'Cari stadium, skin, facepack, atau eFootball...',
+                chipAll: 'Semua File',
+                filesAvailable: (n) => `${n} File Tersedia`,
+                emptyTitle: 'File tidak ditemukan',
+                emptyDesc: 'Coba gunakan kata kunci lain atau pilih kategori "Semua File".',
+                shareBtn: 'Bagikan',
+                tutorialBtn: '▶ Lihat Tutorial',
+                noPassword: 'Tanpa Password',
+                badgeNew: 'TERBARU',
+                badgePopular: 'POPULER',
+                sponsorHeader: 'Sponsor & Rekomendasi',
+                countdownAdTag: 'Advertisement',
+                hideAdWait: (s) => `Tutup dalam ${s}d`,
+                hideAdBtn: '✕ Sembunyikan',
+                preparingText: (name, sec) => `⏳ Menyiapkan ${name}... (${sec}s)`,
+                readyText: (name) => `🚀 ${name} (Siap)`,
+                downloadedText: (name) => `✅ ${name} (Sudah Dibuka • Klik Ulang)`,
+                toastCopied: '✓ Link mod berhasil disalin!',
+                toastReady: '✓ Link siap dibagikan!',
+                supportTitle: 'Dukung Channel & Request Mod',
+                supportDesc: 'Bantu MANAGER ABAL-ABAL terus update mod FMM 26 & eFootball. Bisa titip request mod di pesan Saweria!',
+                supportBtn: 'Traktir via Saweria →',
+                footerHtml: `Melihat atau membiarkan iklan tayang saat menunggu hitung mundur sangat membantu perkembangan channel YouTube <a href="https://youtube.com/@bagiustuta?si=I5sjHW1F7cYzJgXd" target="_blank" rel="noopener noreferrer">MANAGER ABAL-ABAL (@bagiustuta)</a>. Terima kasih atas dukungannya!`,
+                modalTitle: '📖 Panduan Tata Cara Download',
+                modalSteps: [
+                    'Cari file yang diinginkan lewat <strong>kolom pencarian</strong> atau pilih <strong>filter kategori</strong>.',
+                    'Klik tombol <strong>"🔓 Buka Link Download"</strong> pada kartu mod pilihan Anda.',
+                    'Jika tab iklan terbuka, cukup tekan tombol <strong>Kembali (Back)</strong> ke halaman ini.',
+                    'Tunggu hitung mundur otomatis selama <strong>10 detik</strong> hingga selesai.',
+                    'Klik tombol hijau <strong>"🚀 Download [Nama File] (Siap)"</strong> untuk langsung menuju Google Drive / MediaFire.'
+                ]
+            },
+            en: {
+                guideBtn: 'How to Download',
+                officialBadge: '✓ Official Source',
+                channelSub: 'youtube.com/@bagiustuta • Mods & Tutorials',
+                saweriaHero: 'Support Saweria',
+                searchPlaceholder: 'Search stadium, skin, facepack, or eFootball...',
+                chipAll: 'All Files',
+                filesAvailable: (n) => `${n} Files Available`,
+                emptyTitle: 'No files found',
+                emptyDesc: 'Try another keyword or select the "All Files" category.',
+                shareBtn: 'Share',
+                tutorialBtn: '▶ Watch Tutorial',
+                noPassword: 'No Password',
+                badgeNew: 'NEW',
+                badgePopular: 'POPULAR',
+                sponsorHeader: 'Sponsored & Recommended',
+                countdownAdTag: 'Advertisement',
+                hideAdWait: (s) => `Close in ${s}s`,
+                hideAdBtn: '✕ Hide',
+                preparingText: (name, sec) => `⏳ Preparing ${name}... (${sec}s)`,
+                readyText: (name) => `🚀 ${name} (Ready)`,
+                downloadedText: (name) => `✅ ${name} (Opened • Click Again)`,
+                toastCopied: '✓ Mod link copied to clipboard!',
+                toastReady: '✓ Link ready to share!',
+                supportTitle: 'Support Channel & Mod Requests',
+                supportDesc: 'Help MANAGER ABAL-ABAL keep updating FMM 26 & eFootball mods. Leave your mod request on Saweria!',
+                supportBtn: 'Support via Saweria →',
+                footerHtml: `Viewing or keeping ads active during the countdown greatly supports the <a href="https://youtube.com/@bagiustuta?si=I5sjHW1F7cYzJgXd" target="_blank" rel="noopener noreferrer">MANAGER ABAL-ABAL (@bagiustuta)</a> YouTube channel. Thank you for your support!`,
+                modalTitle: '📖 How to Download Guide',
+                modalSteps: [
+                    'Find the mod you want using the <strong>search bar</strong> or <strong>category filter</strong>.',
+                    'Tap the <strong>"🔓 Unlock Download Link"</strong> button on your chosen mod card.',
+                    'If an ad tab opens, simply press <strong>Back</strong> to return to this page.',
+                    'Wait for the automatic <strong>10-second</strong> countdown to finish.',
+                    'Tap the green <strong>"🚀 Download [File Name] (Ready)"</strong> button to go directly to Google Drive / MediaFire.'
+                ]
+            }
+        };
+
+        // =====================================================================
+        // DATA DAFTAR MOD (BILINGUAL ID & EN)
         // =====================================================================
         const MOD_LIST = [
             {
                 id: '01',
-                title: 'Stadium Pack Indonesia',
-                categoryLabel: 'Stadium Pack Mod',
+                title: { id: 'Stadium Pack Indonesia', en: 'Indonesia Stadium Pack' },
+                categoryLabel: { id: 'Stadium Pack Mod', en: 'Stadium Pack Mod' },
                 tags: ['fmm', 'stadium-skin'],
-                badge: 'POPULER',
+                badgeKey: 'popular',
                 badgeType: 'popular',
                 host: 'GDrive',
                 format: 'ZIP',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'iBTUmubVLC8',
                 tutorialUrl: 'https://youtu.be/iBTUmubVLC8',
                 downloads: [
                     {
-                        label: '🔓 Buka Link Download',
-                        readyLabel: 'Download Stadium Pack',
+                        label: { id: '🔓 Buka Link Download', en: '🔓 Unlock Download Link' },
+                        readyLabel: { id: 'Download Stadium Pack', en: 'Download Stadium Pack' },
                         url: 'https://drive.google.com/file/d/1eJ81NqTFl6msyslt4pOT9fR7BXfyJxhi/view?usp=drivesdk',
                         analyticsName: 'Stadium Pack Indonesia'
                     }
@@ -1346,27 +1563,26 @@
             },
             {
                 id: '02',
-                title: 'eFootball Mod & Data OBB Terbaru',
-                categoryLabel: 'Game APK & Data OBB',
+                title: { id: 'eFootball Mod & Data OBB Terbaru', en: 'Latest eFootball Mod & OBB Data' },
+                categoryLabel: { id: 'Game APK & Data OBB', en: 'Game APK & OBB Data' },
                 tags: ['efootball'],
-                badge: 'TERBARU',
+                badgeKey: 'new',
                 badgeType: 'new',
                 host: 'GDrive & MediaFire',
                 format: 'APK + ZIP',
                 size: 'Android',
-                password: 'Tanpa Password',
                 youtubeId: '8lbfZo5517k',
                 tutorialUrl: 'https://youtu.be/8lbfZo5517k?si=QWVsmL1w0rKAA0qI',
                 downloads: [
                     {
-                        label: '🔓 1. Download APK Game',
-                        readyLabel: '1. Download APK Game',
+                        label: { id: '🔓 1. Download APK Game', en: '🔓 1. Download Game APK' },
+                        readyLabel: { id: '1. Download APK Game', en: '1. Download Game APK' },
                         url: 'https://drive.google.com/file/d/1RbgfFFDKnH1rl8kATYB77VYFufjNo0V3/view?usp=drivesdk',
                         analyticsName: 'eFootball Mod APK'
                     },
                     {
-                        label: '🔓 2. Download File OBB (ZIP)',
-                        readyLabel: '2. Download File OBB (ZIP)',
+                        label: { id: '🔓 2. Download File OBB (ZIP)', en: '🔓 2. Download OBB File (ZIP)' },
+                        readyLabel: { id: '2. Download File OBB (ZIP)', en: '2. Download OBB File (ZIP)' },
                         url: 'https://www.mediafire.com/file/q78g2ut4m1fixxg/jp.konami.pesam.zip/file',
                         analyticsName: 'eFootball OBB ZIP'
                     }
@@ -1374,21 +1590,20 @@
             },
             {
                 id: '03',
-                title: 'Cara Pasang Card Pemain di Football Manager 26 Mobile',
-                categoryLabel: 'UI Player Card Custom Mod',
+                title: { id: 'Cara Pasang Card Pemain di Football Manager 26 Mobile', en: 'Custom Player Cards for Football Manager 26 Mobile' },
+                categoryLabel: { id: 'UI Player Card Custom Mod', en: 'UI Player Card Custom Mod' },
                 tags: ['fmm', 'face-ui'],
-                badge: 'TERBARU',
+                badgeKey: 'new',
                 badgeType: 'new',
                 host: 'GDrive',
                 format: 'ZIP / PNG',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'iul1yJ61skQ',
                 tutorialUrl: 'https://youtu.be/iul1yJ61skQ?si=F0TnGD1vH7pwU8HC',
                 downloads: [
                     {
-                        label: '🔓 Buka Link Download',
-                        readyLabel: 'Download Card Pemain',
+                        label: { id: '🔓 Buka Link Download', en: '🔓 Unlock Download Link' },
+                        readyLabel: { id: 'Download Card Pemain', en: 'Download Player Cards' },
                         url: 'https://drive.google.com/file/d/102CaafT5vR9rOvNBM9OkxKVCSczg-En0/view?usp=drivesdk',
                         analyticsName: 'Card Pemain FMM26'
                     }
@@ -1396,19 +1611,18 @@
             },
             {
                 id: '04',
-                title: 'Patch Skin World Cup 2026',
-                categoryLabel: 'Mod Grafis FMM',
+                title: { id: 'Patch Skin World Cup 2026', en: 'World Cup 2026 Skin Patch' },
+                categoryLabel: { id: 'Mod Grafis FMM', en: 'FMM Graphics Mod' },
                 tags: ['fmm', 'stadium-skin'],
                 host: 'GDrive',
                 format: 'ZIP',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'MOpL6vPdcus',
                 tutorialUrl: 'https://youtu.be/MOpL6vPdcus',
                 downloads: [
                     {
-                        label: '🔓 Buka Link Download',
-                        readyLabel: 'Download Skin WC 2026',
+                        label: { id: '🔓 Buka Link Download', en: '🔓 Unlock Download Link' },
+                        readyLabel: { id: 'Download Skin WC 2026', en: 'Download WC 2026 Skin' },
                         url: 'https://drive.google.com/file/d/1RcCDBK_DdCbK6K3f4n8gU9LZgnl7i7qL/view',
                         analyticsName: 'Skin World Cup 2026'
                     }
@@ -1416,19 +1630,18 @@
             },
             {
                 id: '05',
-                title: 'Patch Stadium FMM2026',
-                categoryLabel: 'Stadium Pack Mod',
+                title: { id: 'Patch Stadium FMM2026', en: 'FMM2026 Stadium Patch' },
+                categoryLabel: { id: 'Stadium Pack Mod', en: 'Stadium Pack Mod' },
                 tags: ['fmm', 'stadium-skin'],
                 host: 'GDrive',
                 format: 'ZIP',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 's71q-dMRMYc',
                 tutorialUrl: 'https://youtu.be/s71q-dMRMYc',
                 downloads: [
                     {
-                        label: '🔓 Buka Link Download',
-                        readyLabel: 'Download Stadium FMM26',
+                        label: { id: '🔓 Buka Link Download', en: '🔓 Unlock Download Link' },
+                        readyLabel: { id: 'Download Stadium FMM26', en: 'Download FMM26 Stadium' },
                         url: 'https://drive.google.com/file/d/12voVC1eN5FNcKREeilpdk1lIkmUWO57V/view',
                         analyticsName: 'Stadium FMM2026'
                     }
@@ -1436,31 +1649,30 @@
             },
             {
                 id: '06',
-                title: 'Cloning eFootball Terbaru (Juni 2026)',
-                categoryLabel: 'Tools & Data Clone eFootball',
+                title: { id: 'Cloning eFootball Terbaru (Juni 2026)', en: 'Latest eFootball Cloning Tools & Data (June 2026)' },
+                categoryLabel: { id: 'Tools & Data Clone eFootball', en: 'eFootball Clone Tools & Data' },
                 tags: ['efootball'],
                 host: 'GDrive & MediaFire',
                 format: 'APK + TAR',
-                size: '2 Akun',
-                password: 'Tanpa Password',
+                size: '2 Accounts',
                 youtubeId: 'vZIfTqRBLso',
                 tutorialUrl: 'https://youtu.be/vZIfTqRBLso',
                 downloads: [
                     {
-                        label: '🔓 1. APK Dual Space',
-                        readyLabel: '1. APK Dual Space',
+                        label: { id: '🔓 1. APK Dual Space', en: '🔓 1. Dual Space APK' },
+                        readyLabel: { id: '1. APK Dual Space', en: '1. Dual Space APK' },
                         url: 'https://drive.google.com/file/d/1lGcgnbtmJkvkyIoO6WqS_Wm_eMFhXaqJ/view',
                         analyticsName: 'Dual Space eFootball'
                     },
                     {
-                        label: '🔓 2. Root Explorer',
-                        readyLabel: '2. Root Explorer',
+                        label: { id: '🔓 2. Root Explorer', en: '🔓 2. Root Explorer' },
+                        readyLabel: { id: '2. Root Explorer', en: '2. Root Explorer' },
                         url: 'https://drive.google.com/file/d/1sxBKumsv8xtulpWaJOQ8a_eMMde44Anl/view',
                         analyticsName: 'Root Explorer'
                     },
                     {
-                        label: '🔓 3. File Data Clone (.tar)',
-                        readyLabel: '3. File Data Clone (.tar)',
+                        label: { id: '🔓 3. File Data Clone (.tar)', en: '🔓 3. Clone Data File (.tar)' },
+                        readyLabel: { id: '3. File Data Clone (.tar)', en: '3. Clone Data File (.tar)' },
                         url: 'https://www.mediafire.com/file/rqu4iv4wkv90zs0/konami04.06.26.tar/file',
                         analyticsName: 'Data Clone TAR'
                     }
@@ -1468,25 +1680,24 @@
             },
             {
                 id: '07',
-                title: 'Football Manager 2021 Touch Android',
-                categoryLabel: 'Full Game APK & DATA',
+                title: { id: 'Football Manager 2021 Touch Android', en: 'Football Manager 2021 Touch Android' },
+                categoryLabel: { id: 'Full Game APK & DATA', en: 'Full Game APK & DATA' },
                 tags: ['fmm'],
                 host: 'MediaFire',
                 format: 'APK + ZIP',
                 size: 'Full Game',
-                password: 'Tanpa Password',
                 youtubeId: 'N3bx3iMvKNA',
                 tutorialUrl: 'https://youtu.be/N3bx3iMvKNA',
                 downloads: [
                     {
-                        label: '🔓 1. Download APK FM21 Touch',
-                        readyLabel: '1. Download APK FM21 Touch',
+                        label: { id: '🔓 1. Download APK FM21 Touch', en: '🔓 1. Download FM21 Touch APK' },
+                        readyLabel: { id: '1. Download APK FM21 Touch', en: '1. Download FM21 Touch APK' },
                         url: 'https://www.mediafire.com/file/pdtp61f7yxljp0v/APK_FM-2021-touch-v21.3.0-paid_by_Adsyah.apk/file',
                         analyticsName: 'APK FM21 Touch'
                     },
                     {
-                        label: '🔓 2. Download DATA OBB',
-                        readyLabel: '2. Download DATA OBB',
+                        label: { id: '🔓 2. Download DATA OBB', en: '🔓 2. Download OBB DATA' },
+                        readyLabel: { id: '2. Download DATA OBB', en: '2. Download OBB DATA' },
                         url: 'https://www.mediafire.com/file/5gv1ppnnl5o7hr8/DATA_FM_2021-touch-v21.3.0_by_Adsyah.zip/file',
                         analyticsName: 'DATA OBB FM21 Touch'
                     }
@@ -1494,19 +1705,18 @@
             },
             {
                 id: '08',
-                title: 'eFootball 2026 Config Anti Lag',
-                categoryLabel: 'Game Performance Config',
+                title: { id: 'eFootball 2026 Config Anti Lag', en: 'eFootball 2026 Anti-Lag Config' },
+                categoryLabel: { id: 'Game Performance Config', en: 'Game Performance Config' },
                 tags: ['efootball'],
                 host: 'GDrive',
                 format: 'ZIP / Config',
-                size: 'Ringan',
-                password: 'Tanpa Password',
+                size: 'Lite',
                 youtubeId: 'WzI03ZxtrTk',
                 tutorialUrl: 'https://youtu.be/WzI03ZxtrTk',
                 downloads: [
                     {
-                        label: '🔓 Download Config Anti Lag',
-                        readyLabel: 'Download Config Anti Lag',
+                        label: { id: '🔓 Download Config Anti Lag', en: '🔓 Download Anti-Lag Config' },
+                        readyLabel: { id: 'Download Config Anti Lag', en: 'Download Anti-Lag Config' },
                         url: 'https://drive.google.com/file/d/1sj6tnoQPMFcsXcSIbjBCxswF5krrRQyr/view?usp=drivesdk',
                         analyticsName: 'Config Anti Lag'
                     }
@@ -1514,19 +1724,18 @@
             },
             {
                 id: '09',
-                title: 'Cara Pasang Face Pemain Secara Manual',
-                categoryLabel: 'Player Facepack Manual Custom',
+                title: { id: 'Cara Pasang Face Pemain Secara Manual', en: 'Manual Custom Player Facepack' },
+                categoryLabel: { id: 'Player Facepack Manual Custom', en: 'Manual Custom Player Facepack' },
                 tags: ['fmm', 'face-ui'],
                 host: 'GDrive',
                 format: 'PNG + Config',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'ZqgnSntTUEk',
                 tutorialUrl: 'https://youtu.be/ZqgnSntTUEk',
                 downloads: [
                     {
-                        label: '🔓 Download File Face Pemain',
-                        readyLabel: 'Download Face Pemain',
+                        label: { id: '🔓 Download File Face Pemain', en: '🔓 Download Player Face Files' },
+                        readyLabel: { id: 'Download Face Pemain', en: 'Download Player Faces' },
                         url: 'https://drive.google.com/file/d/1deqWRLWLE-cDvZiKTAfKIwzME0Mt4ph1/view',
                         analyticsName: 'Face Pemain Manual'
                     }
@@ -1534,19 +1743,18 @@
             },
             {
                 id: '10',
-                title: 'Cara Ganti Background FM 26 Mobile',
-                categoryLabel: 'UI Custom Background Pack',
+                title: { id: 'Cara Ganti Background FM 26 Mobile', en: 'Custom Background Pack for FM 26 Mobile' },
+                categoryLabel: { id: 'UI Custom Background Pack', en: 'UI Custom Background Pack' },
                 tags: ['fmm', 'face-ui', 'stadium-skin'],
                 host: 'GDrive',
                 format: 'ZIP',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'ZfBF3-xXTvc',
                 tutorialUrl: 'https://youtu.be/ZfBF3-xXTvc',
                 downloads: [
                     {
-                        label: '🔓 Download File Background Pack',
-                        readyLabel: 'Download Background Pack',
+                        label: { id: '🔓 Download File Background Pack', en: '🔓 Download Background Pack' },
+                        readyLabel: { id: 'Download Background Pack', en: 'Download Background Pack' },
                         url: 'https://drive.google.com/file/d/1hmsRbNn7jNQoG43_xiQBooSxivpitUiA/view',
                         analyticsName: 'Background FM26'
                     }
@@ -1554,19 +1762,18 @@
             },
             {
                 id: '11',
-                title: 'Cara Ganti Background Card FMM26',
-                categoryLabel: 'UI Player Card Template Pack',
+                title: { id: 'Cara Ganti Background Card FMM26', en: 'Custom Player Card Background FMM26' },
+                categoryLabel: { id: 'UI Player Card Template Pack', en: 'UI Player Card Template Pack' },
                 tags: ['fmm', 'face-ui'],
                 host: 'GDrive',
                 format: 'ZIP',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'wF6TBPqeG74',
                 tutorialUrl: 'https://youtu.be/wF6TBPqeG74',
                 downloads: [
                     {
-                        label: '🔓 Download Card Template',
-                        readyLabel: 'Download Card Template',
+                        label: { id: '🔓 Download Card Template', en: '🔓 Download Card Template' },
+                        readyLabel: { id: 'Download Card Template', en: 'Download Card Template' },
                         url: 'https://drive.google.com/file/d/1g3qW9F6Etk2YHv9Mb6RCvTP9ZH2ZhLYC/view?usp=drivesdk',
                         analyticsName: 'Background Card Template'
                     }
@@ -1574,19 +1781,18 @@
             },
             {
                 id: '12',
-                title: 'Cara Ganti Face Pack Manager 26 Mobile Tanpa Selfie',
-                categoryLabel: 'Manager Profile Facepack Fix',
+                title: { id: 'Cara Ganti Face Pack Manager 26 Mobile Tanpa Selfie', en: 'Manager Profile Facepack Fix (No Selfie) FM26' },
+                categoryLabel: { id: 'Manager Profile Facepack Fix', en: 'Manager Profile Facepack Fix' },
                 tags: ['fmm', 'face-ui'],
                 host: 'GDrive',
                 format: 'ZIP',
                 size: 'FMM 26',
-                password: 'Tanpa Password',
                 youtubeId: 'C1c7f5J86Ns',
                 tutorialUrl: 'https://youtu.be/C1c7f5J86Ns',
                 downloads: [
                     {
-                        label: '🔓 Download File Face Manager',
-                        readyLabel: 'Download Face Manager',
+                        label: { id: '🔓 Download File Face Manager', en: '🔓 Download Manager Face File' },
+                        readyLabel: { id: 'Download Face Manager', en: 'Download Manager Face' },
                         url: 'https://drive.google.com/file/d/18QMUP4ZkhrrvHDbm02phqb_TReP4ATwL/view?usp=drivesdk',
                         analyticsName: 'Facepack Manager Tanpa Selfie'
                     }
@@ -1594,21 +1800,20 @@
             },
             {
                 id: '13',
-                title: 'Cara Pasang Face Pack FMM26 (.fmf)',
-                categoryLabel: 'Megapack Real Player Faces',
+                title: { id: 'Cara Pasang Face Pack FMM26 (.fmf)', en: 'FMM26 Real Player Faces Megapack (.fmf)' },
+                categoryLabel: { id: 'Megapack Real Player Faces', en: 'Megapack Real Player Faces' },
                 tags: ['fmm', 'face-ui'],
-                badge: 'POPULER',
+                badgeKey: 'popular',
                 badgeType: 'popular',
                 host: 'MediaFire',
                 format: '.FMF',
                 size: 'Megapack',
-                password: 'Tanpa Password',
                 youtubeId: 'EWyjmpG-biY',
                 tutorialUrl: 'https://youtu.be/EWyjmpG-biY',
                 downloads: [
                     {
-                        label: '🔓 Download Faces.fmf Megapack',
-                        readyLabel: 'Download Faces.fmf',
+                        label: { id: '🔓 Download Faces.fmf Megapack', en: '🔓 Download Faces.fmf Megapack' },
+                        readyLabel: { id: 'Download Faces.fmf', en: 'Download Faces.fmf' },
                         url: 'https://www.mediafire.com/file/dhwiwmur37n05ze/Faces.fmf/file',
                         analyticsName: 'Faces.fmf Megapack'
                     }
@@ -1617,7 +1822,7 @@
         ];
 
         // =====================================================================
-        // HELPER INJECT SCRIPT IKLAN KE DALAM ELEMEN DOM (NATIVE & 300x250)
+        // HELPER INJECT SCRIPT IKLAN ADSTERRA (300x250 & NATIVE BANNER + TOMBOL X)
         // =====================================================================
         function loadAdsterraIframe(containerEl, key, width, height) {
             if (!containerEl || !key) return;
@@ -1656,69 +1861,97 @@
             doc.close();
         }
 
-        function createNativeAdSlot(slotNumber) {
+        function createNativeAdSlot() {
+            const t = I18N[currentLang];
             const slot = document.createElement('div');
             slot.className = 'native-ad-slot';
             slot.innerHTML = `
                 <div class="native-ad-header">
-                    <span>Sponsor & Rekomendasi</span>
-                    <span>Ads</span>
+                    <span>${t.sponsorHeader}</span>
+                    <div class="native-ad-action-area">
+                        <span class="ad-close-badge">${t.hideAdWait(10)}</span>
+                    </div>
                 </div>
-                <div class="native-ad-body" id="nativeAdContainer_${slotNumber}"></div>
+                <div class="native-ad-body">
+                    <div id="container-${ADSTERRA_NATIVE_KEY}"></div>
+                </div>
             `;
 
             const bodyEl = slot.querySelector('.native-ad-body');
+            const script = document.createElement('script');
+            script.async = true;
+            script.setAttribute('fetchpriority', 'high');
+            script.setAttribute('data-cfasync', 'false');
+            script.src = ADSTERRA_NATIVE_SCRIPT;
+            bodyEl.appendChild(script);
 
-            if (ADSTERRA_NATIVE_KEY) {
-                const containerDiv = document.createElement('div');
-                containerDiv.id = `container-${ADSTERRA_NATIVE_KEY}`;
-                bodyEl.appendChild(containerDiv);
+            // Hitung mundur 10 detik sebelum tombol X muncul untuk menyembunyikan Native Banner
+            clearInterval(nativeTimerInterval);
+            let nativeSeconds = 10;
+            const actionArea = slot.querySelector('.native-ad-action-area');
 
-                const script = document.createElement('script');
-                script.async = true;
-                script.setAttribute('data-cfasync', 'false');
-                script.src = `https://pl30212425.effectivecpmnetwork.com/${ADSTERRA_NATIVE_KEY}/invoke.js`;
-                bodyEl.appendChild(script);
-            } else {
-                // Fallback pakai banner 728x90 / 300x250 jika Native Key belum diisi
-                const fallbackKey = ADSTERRA_300X250_KEY || '87e5082d860101407464681673d2af16';
-                const w = ADSTERRA_300X250_KEY ? 300 : 728;
-                const h = ADSTERRA_300X250_KEY ? 250 : 90;
-                bodyEl.style.overflowX = 'auto';
-                loadAdsterraIframe(bodyEl, fallbackKey, w, h);
-            }
+            nativeTimerInterval = setInterval(() => {
+                nativeSeconds--;
+                if (!document.body.contains(slot)) {
+                    clearInterval(nativeTimerInterval);
+                    return;
+                }
+
+                const langNow = I18N[currentLang];
+                if (nativeSeconds > 0) {
+                    actionArea.innerHTML = `<span class="ad-close-badge">${langNow.hideAdWait(nativeSeconds)}</span>`;
+                } else {
+                    clearInterval(nativeTimerInterval);
+                    actionArea.innerHTML = `<button type="button" class="btn-close-ad" onclick="dismissNativeAd()" title="Sembunyikan Iklan">${langNow.hideAdBtn}</button>`;
+                }
+            }, 1000);
 
             return slot;
         }
 
+        function dismissNativeAd() {
+            nativeAdDismissed = true;
+            clearInterval(nativeTimerInterval);
+            document.querySelectorAll('.native-ad-slot').forEach(el => el.remove());
+        }
+
         // =====================================================================
-        // RENDER KARTU MOD DARI ARRAY + SISIPKAN NATIVE BANNER DI TENGAH GRID
+        // RENDER KARTU MOD + SISIPKAN NATIVE BANNER DI TENGAH GRID
         // =====================================================================
         function renderModCards() {
             const grid = document.getElementById('modGrid');
             if (!grid) return;
+            const t = I18N[currentLang];
 
             grid.innerHTML = MOD_LIST.map(item => {
-                const safeTitle = item.title.replace(/'/g, "\\'");
-                const fallbackText = encodeURIComponent(item.title);
-                const badgeHtml = item.badge
-                    ? `<span class="badge-tag ${item.badgeType === 'popular' ? 'popular' : ''}">${item.badge}</span>`
-                    : '';
+                const titleText = item.title[currentLang] || item.title.id;
+                const catText = item.categoryLabel[currentLang] || item.categoryLabel.id;
+                const safeTitle = titleText.replace(/'/g, "\\'");
+                const fallbackText = encodeURIComponent(titleText);
+
+                let badgeHtml = '';
+                if (item.badgeKey === 'new') {
+                    badgeHtml = `<span class="badge-tag">${t.badgeNew}</span>`;
+                } else if (item.badgeKey === 'popular') {
+                    badgeHtml = `<span class="badge-tag popular">${t.badgePopular}</span>`;
+                }
 
                 const downloadButtonsHtml = item.downloads.map(dl => {
+                    const btnLabel = dl.label[currentLang] || dl.label.id;
+                    const readyLabel = (dl.readyLabel[currentLang] || dl.readyLabel.id).replace(/'/g, "\\'");
                     const safeUrl = dl.url.replace(/'/g, "\\'");
-                    const safeName = (dl.analyticsName || item.title).replace(/'/g, "\\'");
-                    const cleanReadyLabel = (dl.readyLabel || dl.label.replace(/^🔓\s*/, '')).replace(/'/g, "\\'");
+                    const safeName = (dl.analyticsName || item.title.id).replace(/'/g, "\\'");
+
                     return `
-                        <a href="${ADSTERRA_DIRECT_LINK}" target="_blank" class="btn-action btn-unlock"
-                           onclick="prosesSafelink(this, '${safeUrl}', '${safeName}', '${cleanReadyLabel}')">
-                            ${dl.label}
+                        <a href="${ADSTERRA_SMARTLINK_URL}" target="_blank" class="btn-action btn-unlock"
+                           onclick="prosesSafelink(this, '${safeUrl}', '${safeName}', '${readyLabel}')">
+                            ${btnLabel}
                         </a>
                     `;
                 }).join('');
 
                 return `
-                    <article class="mod-card" data-category="${item.tags.join(' ')}">
+                    <article class="mod-card" data-category="${item.tags.join(' ')}" data-search="${(item.title.id + ' ' + item.title.en + ' ' + item.categoryLabel.id + ' ' + item.categoryLabel.en).toLowerCase()}">
                         <div class="thumb-box" onclick="bukaIklanDirect()">
                             <div class="thumb-top-badges">
                                 <span class="badge-index">#${item.id}</span>
@@ -1726,26 +1959,26 @@
                             </div>
                             <span class="badge-host">${item.host}</span>
                             <img src="https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg"
-                                 alt="${item.title}"
+                                 alt="${titleText}"
                                  loading="lazy"
                                  onerror="this.onerror=null; this.src='https://placehold.co/600x338/161f32/94a3b8?text=${fallbackText}';">
                         </div>
                         <div class="card-body">
                             <div class="card-meta-top">
-                                <div class="card-category">${item.categoryLabel}</div>
-                                <button type="button" class="btn-share-icon" onclick="shareMod('${safeTitle}')" title="Salin / Bagikan Link">
+                                <div class="card-category">${catText}</div>
+                                <button type="button" class="btn-share-icon" onclick="shareMod('${safeTitle}')" title="${t.shareBtn}">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                                    Bagikan
+                                    ${t.shareBtn}
                                 </button>
                             </div>
-                            <h2 class="card-title">${item.title}</h2>
+                            <h2 class="card-title">${titleText}</h2>
                             <div class="file-specs">
                                 <span class="spec-pill">📦 ${item.format}</span>
                                 <span class="spec-pill">📱 ${item.size}</span>
-                                <span class="spec-pill no-pass">🔓 ${item.password}</span>
+                                <span class="spec-pill no-pass">🔓 ${t.noPassword}</span>
                             </div>
                             <a href="${item.tutorialUrl}" target="_blank" rel="noopener noreferrer" class="tutorial-link">
-                                ▶ Lihat Tutorial
+                                ${t.tutorialBtn}
                             </a>
                             <div class="card-actions">
                                 ${downloadButtonsHtml}
@@ -1764,20 +1997,54 @@
 
             grid.querySelectorAll('.native-ad-slot').forEach(el => el.remove());
 
+            if (nativeAdDismissed) return;
+
             const visibleCards = Array.from(grid.querySelectorAll('.mod-card'))
                 .filter(card => card.style.display !== 'none');
 
-            // Sisipkan Native Banner setelah kartu ke-4 dan ke-8 yang terlihat
-            const insertPositions = [4, 8];
-            let slotIndex = 1;
+            // Sisipkan Native Banner setelah kartu ke-4 yang terlihat
+            if (visibleCards.length > 4) {
+                const adSlot = createNativeAdSlot();
+                grid.insertBefore(adSlot, visibleCards[4]);
+            }
+        }
 
-            insertPositions.forEach(pos => {
-                if (visibleCards.length > pos) {
-                    const targetCard = visibleCards[pos];
-                    const adSlot = createNativeAdSlot(slotIndex++);
-                    grid.insertBefore(adSlot, targetCard);
-                }
-            });
+        // =====================================================================
+        // PENGATURAN BAHASA (INDONESIA & ENGLISH)
+        // =====================================================================
+        function setLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'id';
+            localStorage.setItem('modhub_lang', currentLang);
+            document.documentElement.lang = currentLang;
+
+            document.getElementById('langBtnId').classList.toggle('active', currentLang === 'id');
+            document.getElementById('langBtnEn').classList.toggle('active', currentLang === 'en');
+
+            const t = I18N[currentLang];
+            document.getElementById('txtGuideBtn').innerText = t.guideBtn;
+            document.getElementById('txtOfficialBadge').innerText = t.officialBadge;
+            document.getElementById('txtChannelSub').innerText = t.channelSub;
+            document.getElementById('txtSaweriaHero').innerText = t.saweriaHero;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('chipAll').innerText = t.chipAll;
+            document.getElementById('txtEmptyTitle').innerText = t.emptyTitle;
+            document.getElementById('txtEmptyDesc').innerText = t.emptyDesc;
+            document.getElementById('txtSupportTitle').innerText = t.supportTitle;
+            document.getElementById('txtSupportDesc').innerText = t.supportDesc;
+            document.getElementById('txtSupportBtn').innerText = t.supportBtn;
+            document.getElementById('txtFooter').innerHTML = t.footerHtml;
+            document.getElementById('txtModalTitle').innerText = t.modalTitle;
+
+            const modalBody = document.getElementById('txtModalBody');
+            modalBody.innerHTML = t.modalSteps.map((stepHtml, idx) => `
+                <div class="step-item">
+                    <div class="step-badge">${idx + 1}</div>
+                    <div>${stepHtml}</div>
+                </div>
+            `).join('');
+
+            renderModCards();
+            applyFilters();
         }
 
         let currentCategory = 'all';
@@ -1828,20 +2095,21 @@
         }
 
         function shareMod(title) {
+            const t = I18N[currentLang];
             const baseUrl = window.location.origin + window.location.pathname;
             const shareUrl = `${baseUrl}?q=${encodeURIComponent(title)}`;
 
             if (navigator.share) {
                 navigator.share({
                     title: `${title} - MANAGER ABAL-ABAL`,
-                    text: `Download ${title} dari channel MANAGER ABAL-ABAL:`,
+                    text: `Download ${title} - MANAGER ABAL-ABAL:`,
                     url: shareUrl
                 }).catch(() => {});
             } else if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(shareUrl).then(() => {
-                    showToast('✓ Link mod berhasil disalin!');
+                    showToast(t.toastCopied);
                 }).catch(() => {
-                    showToast('✓ Link siap dibagikan!');
+                    showToast(t.toastReady);
                 });
             } else {
                 const tempInput = document.createElement('input');
@@ -1850,7 +2118,7 @@
                 tempInput.select();
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
-                showToast('✓ Link mod berhasil disalin!');
+                showToast(t.toastCopied);
             }
         }
 
@@ -1866,7 +2134,7 @@
         }
 
         function bukaIklanDirect() {
-            window.open(ADSTERRA_DIRECT_LINK, '_blank');
+            window.open(ADSTERRA_SMARTLINK_URL, '_blank');
         }
 
         function bukaIklanSearch() {
@@ -1900,6 +2168,7 @@
         }
 
         function applyFilters() {
+            const t = I18N[currentLang];
             const input = document.getElementById('searchInput');
             const filterText = input.value.toLowerCase().trim();
             const clearBtn = document.getElementById('clearSearchBtn');
@@ -1912,11 +2181,10 @@
             let visibleCount = 0;
 
             cards.forEach(card => {
-                const title = card.querySelector('.card-title').innerText.toLowerCase();
-                const categoryText = card.querySelector('.card-category').innerText.toLowerCase();
+                const searchableText = card.getAttribute('data-search') || '';
                 const cardCats = card.getAttribute('data-category') || '';
 
-                const matchesSearch = title.includes(filterText) || categoryText.includes(filterText);
+                const matchesSearch = searchableText.includes(filterText);
                 const matchesCat = currentCategory === 'all' || cardCats.includes(currentCategory);
 
                 if (matchesSearch && matchesCat) {
@@ -1927,67 +2195,70 @@
                 }
             });
 
-            counter.innerText = `${visibleCount} File Tersedia`;
+            counter.innerText = t.filesAvailable(visibleCount);
             noResults.style.display = visibleCount === 0 ? 'block' : 'none';
             refreshInFeedNativeAds();
         }
 
         // =====================================================================
-        // PROSES SAFELINK + BANNER 300x250 + PENANDA FILE YANG SUDAH DIUNDUH
+        // PROSES SAFELINK + BANNER 300x250 + TOMBOL X SETELAH 10 DETIK
         // =====================================================================
         function prosesSafelink(anchorElement, realDownloadUrl, fileName, readyLabel) {
             if (anchorElement.classList.contains('btn-waiting') || anchorElement.classList.contains('btn-ready')) {
                 return;
             }
 
+            const t = I18N[currentLang];
             let timeLeft = 10;
             const parentGroup = anchorElement.parentElement;
             const shortName = readyLabel || fileName || 'File Mod';
 
             anchorElement.style.display = 'none';
 
-            // Munculkan kotak banner 300x250 di atas tombol hitung mundur (1x per kartu)
-            if (!parentGroup.querySelector('.countdown-ad-box')) {
-                const adBox = document.createElement('div');
+            let adBox = parentGroup.querySelector('.countdown-ad-box');
+            if (!adBox) {
+                adBox = document.createElement('div');
                 adBox.className = 'countdown-ad-box';
                 adBox.innerHTML = `
-                    <span class="countdown-ad-tag">Advertisement • Tunggu Sebentar</span>
+                    <div class="countdown-ad-header">
+                        <span class="countdown-ad-tag">${t.countdownAdTag}</span>
+                        <div class="countdown-ad-action">
+                            <span class="ad-close-badge">${t.hideAdWait(timeLeft)}</span>
+                        </div>
+                    </div>
                     <div class="countdown-ad-frame"></div>
                 `;
                 parentGroup.insertBefore(adBox, parentGroup.firstChild);
 
                 const adFrame = adBox.querySelector('.countdown-ad-frame');
-                if (ADSTERRA_300X250_KEY) {
-                    loadAdsterraIframe(adFrame, ADSTERRA_300X250_KEY, 300, 250);
-                } else {
-                    // Placeholder sponsor resmi sampai ADSTERRA_300X250_KEY diisi
-                    adFrame.style.minHeight = 'auto';
-                    adFrame.style.width = '100%';
-                    adFrame.style.padding = '12px';
-                    adFrame.innerHTML = `
-                        <a href="${ADSTERRA_DIRECT_LINK}" target="_blank" rel="noopener noreferrer"
-                           style="display:block;width:100%;text-align:center;text-decoration:none;color:#f8fafc;">
-                            <div style="font-size:11px;color:#10b981;font-weight:700;margin-bottom:3px;">⚡ SERVER DOWNLOAD SIAP</div>
-                            <div style="font-size:12px;color:#94a3b8;">Link Google Drive / MediaFire sedang disiapkan otomatis...</div>
-                        </a>
-                    `;
-                }
+                loadAdsterraIframe(adFrame, ADSTERRA_300X250_KEY, 300, 250);
             }
 
             const countdownBtn = document.createElement('button');
             countdownBtn.type = 'button';
             countdownBtn.className = 'btn-action btn-waiting';
-            countdownBtn.innerHTML = `⏳ Menyiapkan ${shortName}... (${timeLeft}s)`;
+            countdownBtn.innerHTML = t.preparingText(shortName, timeLeft);
             parentGroup.insertBefore(countdownBtn, anchorElement);
 
             const timer = setInterval(() => {
                 timeLeft--;
-                countdownBtn.innerHTML = `⏳ Menyiapkan ${shortName}... (${timeLeft}s)`;
+                const langNow = I18N[currentLang];
+                countdownBtn.innerHTML = langNow.preparingText(shortName, timeLeft);
+
+                const adAction = adBox ? adBox.querySelector('.countdown-ad-action') : null;
+                if (adAction && timeLeft > 0) {
+                    adAction.innerHTML = `<span class="ad-close-badge">${langNow.hideAdWait(timeLeft)}</span>`;
+                }
 
                 if (timeLeft <= 0) {
                     clearInterval(timer);
                     countdownBtn.className = 'btn-action btn-ready';
-                    countdownBtn.innerHTML = `🚀 ${shortName} (Siap)`;
+                    countdownBtn.innerHTML = langNow.readyText(shortName);
+
+                    // Munculkan tombol X di kotak banner 300x250 setelah 10 detik
+                    if (adAction) {
+                        adAction.innerHTML = `<button type="button" class="btn-close-ad" onclick="this.closest('.countdown-ad-box').remove()" title="Sembunyikan Iklan">${langNow.hideAdBtn}</button>`;
+                    }
 
                     countdownBtn.onclick = function() {
                         if (typeof gtag === 'function') {
@@ -1997,9 +2268,8 @@
                             });
                         }
 
-                        // Tandai tombol ini sudah pernah diklik agar user tidak bingung saat ada 2-3 file
                         countdownBtn.className = 'btn-action btn-downloaded';
-                        countdownBtn.innerHTML = `✅ ${shortName} (Sudah Dibuka • Klik Ulang)`;
+                        countdownBtn.innerHTML = I18N[currentLang].downloadedText(shortName);
 
                         window.open(realDownloadUrl, '_blank');
                     };
@@ -2008,7 +2278,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', function() {
-            renderModCards();
+            setLanguage(currentLang);
             handlePageScroll();
 
             const urlParams = new URLSearchParams(window.location.search);
@@ -2018,14 +2288,12 @@
                 const searchInput = document.getElementById('searchInput');
                 searchInput.value = decodeURIComponent(query);
                 applyFilters();
-            } else {
-                document.getElementById('itemCounter').innerText = `${MOD_LIST.length} File Tersedia`;
             }
         });
     </script>
 
     <!-- SCRIPT ADSTERRA SOCIAL BAR (OTOMATIS MELAYANG DI HP & PC) -->
-    <script src="https://pl30212425.effectivecpmnetwork.com/55/9e/07/559e07a11ded21f9cbf1db19e0b84632.js"></script>
+    <script data-cfasync="false" src="https://bauval.org/14/559e07a11ded21f9cbf1db19e0b84632"></script>
 
 </body>
 </html>
