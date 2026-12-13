@@ -1319,7 +1319,7 @@
                 <span class="search-icon">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 </span>
-                <input type="text" id="searchInput" class="search-input" placeholder="Cari stadium, skin, facepack, atau eFootball..." onkeyup="applyFilters()" onclick="bukaIklanSearch()">
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari stadium, skin, facepack, football legacy, atau eFootball..." onkeyup="applyFilters()" onclick="bukaIklanSearch()">
                 <button type="button" id="clearSearchBtn" class="clear-search" onclick="clearSearch()">✕</button>
             </div>
 
@@ -1327,11 +1327,12 @@
                 <div class="category-scroll" id="categoryScroll">
                     <button type="button" class="cat-chip active" data-cat="all" id="chipAll" onclick="selectCategory(this, 'all')">Semua File</button>
                     <button type="button" class="cat-chip" data-cat="fmm" onclick="selectCategory(this, 'fmm')">FM Mobile 26</button>
+                    <button type="button" class="cat-chip" data-cat="football-legacy" onclick="selectCategory(this, 'football-legacy')">Football Legacy</button>
                     <button type="button" class="cat-chip" data-cat="efootball" onclick="selectCategory(this, 'efootball')">eFootball</button>
                     <button type="button" class="cat-chip" data-cat="stadium-skin" onclick="selectCategory(this, 'stadium-skin')">Stadium & Skin</button>
                     <button type="button" class="cat-chip" data-cat="face-ui" onclick="selectCategory(this, 'face-ui')">Facepack & UI</button>
                 </div>
-                <div class="item-counter" id="itemCounter">13 File Tersedia</div>
+                <div class="item-counter" id="itemCounter">14 File Tersedia</div>
             </div>
         </section>
 
@@ -1465,7 +1466,7 @@
                 officialBadge: '✓ Sumber Resmi',
                 channelSub: 'youtube.com/@bagiustuta • Mod & Tutorial',
                 saweriaHero: 'Dukung Saweria',
-                searchPlaceholder: 'Cari stadium, skin, facepack, atau eFootball...',
+                searchPlaceholder: 'Cari stadium, skin, facepack, football legacy, atau eFootball...',
                 chipAll: 'Semua File',
                 filesAvailable: (n) => `${n} File Tersedia`,
                 emptyTitle: 'File tidak ditemukan',
@@ -1502,7 +1503,7 @@
                 officialBadge: '✓ Official Source',
                 channelSub: 'youtube.com/@bagiustuta • Mods & Tutorials',
                 saweriaHero: 'Support Saweria',
-                searchPlaceholder: 'Search stadium, skin, facepack, or eFootball...',
+                searchPlaceholder: 'Search stadium, skin, facepack, football legacy, or eFootball...',
                 chipAll: 'All Files',
                 filesAvailable: (n) => `${n} Files Available`,
                 emptyTitle: 'No files found',
@@ -1542,6 +1543,27 @@
         const MOD_LIST = [
             {
                 id: '01',
+                title: { id: 'Pack Football Legacy Full License 2026', en: 'Football Legacy Full License Pack 2026' },
+                categoryLabel: { id: 'Patch & Data Pack Football Legacy', en: 'Football Legacy Patch & Data Pack' },
+                tags: ['football-legacy'],
+                badgeKey: 'new',
+                badgeType: 'new',
+                host: 'GDrive',
+                format: 'ZIP / Data',
+                size: 'Full License',
+                youtubeId: 'ierLP9Ut1fo',
+                tutorialUrl: 'https://youtu.be/ierLP9Ut1fo?si=cu1bvUhnMEV5JGOn',
+                downloads: [
+                    {
+                        label: { id: '🔓 Buka Link Download', en: '🔓 Unlock Download Link' },
+                        readyLabel: { id: 'Download Pack Full License', en: 'Download Full License Pack' },
+                        url: 'https://drive.google.com/file/d/1cC4YBOqygZ7jLYk2RZ5AfXoxnmRF8uFi/view?usp=drivesdk',
+                        analyticsName: 'Pack Football Legacy Full License 2026'
+                    }
+                ]
+            },
+            {
+                id: '02',
                 title: { id: 'Stadium Pack Indonesia', en: 'Indonesia Stadium Pack' },
                 categoryLabel: { id: 'Stadium Pack Mod', en: 'Stadium Pack Mod' },
                 tags: ['fmm', 'stadium-skin'],
@@ -1562,7 +1584,7 @@
                 ]
             },
             {
-                id: '02',
+                id: '03',
                 title: { id: 'eFootball Mod & Data OBB Terbaru', en: 'Latest eFootball Mod & OBB Data' },
                 categoryLabel: { id: 'Game APK & Data OBB', en: 'Game APK & OBB Data' },
                 tags: ['efootball'],
@@ -1589,7 +1611,7 @@
                 ]
             },
             {
-                id: '03',
+                id: '04',
                 title: { id: 'Cara Pasang Card Pemain di Football Manager 26 Mobile', en: 'Custom Player Cards for Football Manager 26 Mobile' },
                 categoryLabel: { id: 'UI Player Card Custom Mod', en: 'UI Player Card Custom Mod' },
                 tags: ['fmm', 'face-ui'],
@@ -1610,7 +1632,7 @@
                 ]
             },
             {
-                id: '04',
+                id: '05',
                 title: { id: 'Patch Skin World Cup 2026', en: 'World Cup 2026 Skin Patch' },
                 categoryLabel: { id: 'Mod Grafis FMM', en: 'FMM Graphics Mod' },
                 tags: ['fmm', 'stadium-skin'],
@@ -1629,7 +1651,7 @@
                 ]
             },
             {
-                id: '05',
+                id: '06',
                 title: { id: 'Patch Stadium FMM2026', en: 'FMM2026 Stadium Patch' },
                 categoryLabel: { id: 'Stadium Pack Mod', en: 'Stadium Pack Mod' },
                 tags: ['fmm', 'stadium-skin'],
@@ -1648,7 +1670,7 @@
                 ]
             },
             {
-                id: '06',
+                id: '07',
                 title: { id: 'Cloning eFootball Terbaru (Juni 2026)', en: 'Latest eFootball Cloning Tools & Data (June 2026)' },
                 categoryLabel: { id: 'Tools & Data Clone eFootball', en: 'eFootball Clone Tools & Data' },
                 tags: ['efootball'],
@@ -1679,7 +1701,7 @@
                 ]
             },
             {
-                id: '07',
+                id: '08',
                 title: { id: 'Football Manager 2021 Touch Android', en: 'Football Manager 2021 Touch Android' },
                 categoryLabel: { id: 'Full Game APK & DATA', en: 'Full Game APK & DATA' },
                 tags: ['fmm'],
@@ -1704,7 +1726,7 @@
                 ]
             },
             {
-                id: '08',
+                id: '09',
                 title: { id: 'eFootball 2026 Config Anti Lag', en: 'eFootball 2026 Anti-Lag Config' },
                 categoryLabel: { id: 'Game Performance Config', en: 'Game Performance Config' },
                 tags: ['efootball'],
@@ -1723,7 +1745,7 @@
                 ]
             },
             {
-                id: '09',
+                id: '10',
                 title: { id: 'Cara Pasang Face Pemain Secara Manual', en: 'Manual Custom Player Facepack' },
                 categoryLabel: { id: 'Player Facepack Manual Custom', en: 'Manual Custom Player Facepack' },
                 tags: ['fmm', 'face-ui'],
@@ -1742,7 +1764,7 @@
                 ]
             },
             {
-                id: '10',
+                id: '11',
                 title: { id: 'Cara Ganti Background FM 26 Mobile', en: 'Custom Background Pack for FM 26 Mobile' },
                 categoryLabel: { id: 'UI Custom Background Pack', en: 'UI Custom Background Pack' },
                 tags: ['fmm', 'face-ui', 'stadium-skin'],
@@ -1761,7 +1783,7 @@
                 ]
             },
             {
-                id: '11',
+                id: '12',
                 title: { id: 'Cara Ganti Background Card FMM26', en: 'Custom Player Card Background FMM26' },
                 categoryLabel: { id: 'UI Player Card Template Pack', en: 'UI Player Card Template Pack' },
                 tags: ['fmm', 'face-ui'],
@@ -1780,7 +1802,7 @@
                 ]
             },
             {
-                id: '12',
+                id: '13',
                 title: { id: 'Cara Ganti Face Pack Manager 26 Mobile Tanpa Selfie', en: 'Manager Profile Facepack Fix (No Selfie) FM26' },
                 categoryLabel: { id: 'Manager Profile Facepack Fix', en: 'Manager Profile Facepack Fix' },
                 tags: ['fmm', 'face-ui'],
@@ -1799,7 +1821,7 @@
                 ]
             },
             {
-                id: '13',
+                id: '14',
                 title: { id: 'Cara Pasang Face Pack FMM26 (.fmf)', en: 'FMM26 Real Player Faces Megapack (.fmf)' },
                 categoryLabel: { id: 'Megapack Real Player Faces', en: 'Megapack Real Player Faces' },
                 tags: ['fmm', 'face-ui'],
