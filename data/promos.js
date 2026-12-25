@@ -29,19 +29,19 @@ const PROMO_BANNERS = [
         url: 'https://vt.tokopedia.com/t/ZS9m1Wnuqq4pm-n2JiH/'
     },
     {
-        name: 'Produk 4',
+        name: 'Morris Cowok Kalcer Bundle Parfum Isi 3 – Lifestyle Edition | Parfum Awet Tahan Lama Cowok',
         images: [
             'banners/produk4-1.jpg',
             'banners/produk4-2.jpg'
         ],
-        url: 'https://vt.tiktok.com/LINK_4'
+        url: 'https://vt.tokopedia.com/t/ZS9mJwCfwS1ME-vbOC4/'
     },
     {
-        name: 'Produk 5',
+        name: 'Jas Hujan Dewasa Pria dan Wanita VESTIGE Original Anti Rembes PVC Tahan Air dengan Karet di Pergelangan Tangan dan Resleting Tertutup Tersedia Size M L XL XXL ',
         images: [
             'banners/produk5-1.jpg'
         ],
-        url: 'https://vt.tiktok.com/LINK_5'
+        url: 'https://vt.tokopedia.com/t/ZS9mJKp7TkEW6-0faXx/'
     },
     {
         name: 'Produk 6',
