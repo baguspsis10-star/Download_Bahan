@@ -13,19 +13,20 @@ const PROMO_BANNERS = [
         url: 'https://vt.tokopedia.com/t/ZS9m1GCKBSeC7-5mvoG/'
     },
     {
-        name: 'Produk 2',
+        name: '【MG】Stik PS3 / Stick Playstation 3 Joker-Edition Wireless  Controller',
         images: [
-            'banners/produk2-1.jpg',
-            'banners/produk2-2.jpg'
+            'banners/produk2-1.jpg'
         ],
-        url: 'https://vt.tiktok.com/LINK_2'
+        url: 'https://vt.tokopedia.com/t/ZS9m1WN5Q5p5b-tmI1i/'
     },
     {
-        name: 'Produk 3',
+        name: 'SKCBO PowerBank Slim 120W Fast Charging Power Bank 20000mAh Quick Charge LED Display for iPhone USB Type C Awet Tahan Lama Pawerbank',
         images: [
-            'banners/produk3-1.jpg'
+            'banners/produk3-1.jpg',
+            'banners/produk3-2.jpg',
+            'banners/produk3-3.jpg'
         ],
-        url: 'https://vt.tiktok.com/LINK_3'
+        url: 'https://vt.tokopedia.com/t/ZS9m1Wnuqq4pm-n2JiH/'
     },
     {
         name: 'Produk 4',
